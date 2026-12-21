@@ -17,6 +17,6 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 - [Manuscript catalogue](docs/MANUSCRIPTS.md)
 - [Reproducibility guide](docs/REPRODUCIBILITY.md)
 - [Manuscripts and supporting evidence](preprints/)
-- [Submission package — Family 001 (Task Selection and Agreement in Multi-Agent Biomedical Literature Reading)](submission/Consensus-Collapse-in-Multi-Agent-Biomedical-Literature-Reading/submission-guide.md)
+- [Submission package — Family 001 (Task Selection and Agreement in Multi-Agent Biomedical Literature Reading)](submission/Task-Selection-and-Agreement-in-Multi-Agent-Biomedical-Literature-Reading/submission-guide.md)
 
-Use the [manuscript citation](preprints/Consensus-Collapse-in-Multi-Agent-Biomedical-Literature-Reading-December-21-2026/citation.bib) for Family 001 and [CITATION.cff](CITATION.cff) for the collection.
+Use the [manuscript citation](preprints/Task-Selection-and-Agreement-in-Multi-Agent-Biomedical-Literature-Reading-December-21-2026/citation.bib) for Family 001 and [CITATION.cff](CITATION.cff) for the collection.

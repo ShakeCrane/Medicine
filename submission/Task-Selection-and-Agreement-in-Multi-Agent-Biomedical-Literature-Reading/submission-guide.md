@@ -17,4 +17,4 @@ python3 support/experiment.py
 tectonic -X compile main.tex --outdir .
 ```
 
-The PDF is `main.pdf` after compilation. The archived review copy is `article.pdf`. See `support/verification.md` for requirements and limitations. The historical directory name is retained for links. Before external submission check the destination's authorship, AI disclosure, anonymity and formatting rules. No venue acceptance or submission is implied.
+The PDF is `main.pdf` after compilation. The archived review copy is `article.pdf`. See `support/verification.md` for requirements and limitations. Directory names now match the current manuscript title for links. Before external submission check the destination's authorship, AI disclosure, anonymity and formatting rules. No venue acceptance or submission is implied.
