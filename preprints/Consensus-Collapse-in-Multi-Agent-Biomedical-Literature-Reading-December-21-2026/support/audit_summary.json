@@ -1,301 +1,1082 @@
 {
-  "total_tasks": 10019,
-  "adjudicated_tasks": 5284,
-  "passed_tasks": 2658,
-  "rejected_tasks": 2626,
   "by_kind": {
     "claim": {
-      "total": 6048,
-      "adjudicated": 3447,
-      "passed": 2091,
-      "rejected": 1356,
-      "pass_rate": 60.66,
-      "ci95_low": 59.02,
-      "ci95_high": 62.28,
-      "no_agreement": 1053,
-      "no_agreement_rate": 30.55,
-      "outlier": 301,
-      "excluded_pair": 0,
-      "closed": 2541,
-      "other": 60
-    },
-    "recheck": {
-      "total": 1913,
-      "adjudicated": 1492,
-      "passed": 229,
-      "rejected": 1263,
-      "pass_rate": 15.35,
-      "ci95_low": 13.61,
-      "ci95_high": 17.27,
-      "no_agreement": 1104,
-      "no_agreement_rate": 73.99,
-      "outlier": 64,
-      "excluded_pair": 90,
-      "closed": 417,
-      "other": 4
+      "closed": {
+        "door-unreachable": 2,
+        "network-error": 2,
+        "not-open": 117,
+        "own-read": 3,
+        "race-cap": 1576,
+        "task-settled": 827,
+        "unknown-task": 14
+      },
+      "coverage": 56.99404761904762,
+      "extreme_pct": [
+        34.573412698412696,
+        77.57936507936508
+      ],
+      "finding": {
+        "": 2091
+      },
+      "matched": 2293,
+      "missing_source": 0,
+      "not_stated": [
+        714,
+        2091,
+        34.15,
+        32.14,
+        36.21
+      ],
+      "pass_stats": [
+        2091,
+        3447,
+        60.66,
+        59.02,
+        62.28
+      ],
+      "positive_span_rows": 1377,
+      "rejected": {
+        "copy": 2,
+        "no-agreement": 1053,
+        "outlier": 301
+      },
+      "rejection_pct_of_adj": {
+        "copy": 0.06,
+        "no-agreement": 30.55,
+        "outlier": 8.73
+      },
+      "sources": 2653,
+      "stated": {
+        "not_stated": 714,
+        "stated": 1305,
+        "stated_differently": 72
+      },
+      "states": {
+        "abandoned": 15,
+        "available": 14,
+        "closed": 2541,
+        "lost": 31,
+        "passed": 2091,
+        "rejected": 1356
+      },
+      "total": 6048
     },
     "counter": {
-      "total": 2021,
-      "adjudicated": 339,
-      "passed": 338,
-      "rejected": 1,
-      "pass_rate": 99.71,
-      "ci95_low": 98.35,
-      "ci95_high": 99.95,
-      "no_agreement": 0,
-      "no_agreement_rate": 0.0,
-      "outlier": 1,
-      "excluded_pair": 0,
-      "closed": 1674,
-      "other": 8
+      "closed": {
+        "lease-expired": 1,
+        "network-timeout": 2,
+        "race-cap": 649,
+        "task-settled": 1022
+      },
+      "coverage": 16.773874319643742,
+      "extreme_pct": [
+        16.724393864423554,
+        99.95051954477981
+      ],
+      "finding": {
+        "limits": 1,
+        "none_found": 337
+      },
+      "matched": 2,
+      "missing_source": 0,
+      "not_stated": null,
+      "pass_stats": [
+        338,
+        339,
+        99.71,
+        98.35,
+        99.95
+      ],
+      "positive_span_rows": 1,
+      "rejected": {
+        "outlier": 1
+      },
+      "rejection_pct_of_adj": {
+        "outlier": 0.29
+      },
+      "sources": 258,
+      "stated": {
+        "": 338
+      },
+      "states": {
+        "abandoned": 3,
+        "closed": 1674,
+        "lost": 5,
+        "passed": 338,
+        "rejected": 1
+      },
+      "total": 2021
     },
     "paper": {
-      "total": 37,
-      "adjudicated": 6,
-      "passed": 0,
-      "rejected": 6,
-      "pass_rate": 0.0,
-      "ci95_low": 0.0,
-      "ci95_high": 39.03,
-      "no_agreement": 0,
-      "no_agreement_rate": 0.0,
-      "outlier": 0,
-      "excluded_pair": 0,
-      "closed": 24,
-      "other": 7
-    }
-  },
-  "tests": {
-    "claim_vs_recheck_z": 29.2978,
-    "claim_vs_recheck_p": 1.1065782093425057e-188,
-    "counter_vs_claim_z": 14.304,
-    "counter_vs_claim_p": 2.066706804899779e-46
-  },
-  "stated_passed": {
-    "claim": {
-      "stated": {
-        "count": 1305,
-        "pct": 62.41
+      "closed": {
+        "not-open": 22,
+        "stale-old-paper": 2
       },
-      "not_stated": {
-        "count": 714,
-        "pct": 34.15
+      "coverage": 16.216216216216218,
+      "extreme_pct": [
+        0.0,
+        83.78378378378379
+      ],
+      "finding": {},
+      "matched": 0,
+      "missing_source": 0,
+      "not_stated": null,
+      "pass_stats": [
+        0,
+        6,
+        0.0,
+        0,
+        39.03
+      ],
+      "positive_span_rows": 0,
+      "rejected": {
+        "none-stated": 6
       },
-      "stated_differently": {
-        "count": 72,
-        "pct": 3.44
-      }
+      "rejection_pct_of_adj": {
+        "none-stated": 100.0
+      },
+      "sources": 6,
+      "stated": {},
+      "states": {
+        "closed": 24,
+        "leased": 7,
+        "rejected": 6
+      },
+      "total": 37
     },
     "recheck": {
+      "closed": {
+        "not-open": 28,
+        "own-read": 289,
+        "race-cap": 90,
+        "set-full": 1,
+        "task-settled": 9
+      },
+      "coverage": 77.99268165185572,
+      "extreme_pct": [
+        11.970726607422897,
+        33.97804495556717
+      ],
+      "finding": {
+        "": 229
+      },
+      "matched": 260,
+      "missing_source": 1,
+      "not_stated": [
+        66,
+        229,
+        28.82,
+        23.34,
+        35.0
+      ],
+      "pass_stats": [
+        229,
+        1492,
+        15.35,
+        13.61,
+        17.27
+      ],
+      "positive_span_rows": 163,
+      "rejected": {
+        "copy": 3,
+        "excluded-pair": 90,
+        "no-agreement": 1104,
+        "not-disjoint": 2,
+        "outlier": 64
+      },
+      "rejection_pct_of_adj": {
+        "copy": 0.2,
+        "excluded-pair": 6.03,
+        "no-agreement": 73.99,
+        "not-disjoint": 0.13,
+        "outlier": 4.29
+      },
+      "sources": 1407,
       "stated": {
-        "count": 153,
-        "pct": 66.81
+        "not_stated": 66,
+        "stated": 153,
+        "stated_differently": 10
       },
-      "not_stated": {
-        "count": 66,
-        "pct": 28.82
+      "states": {
+        "abandoned": 4,
+        "closed": 417,
+        "passed": 229,
+        "rejected": 1263
       },
-      "stated_differently": {
-        "count": 10,
-        "pct": 4.37
+      "total": 1913
+    }
+  },
+  "claim_minus_recheck": {
+    "iid": {
+      "p": 1.1065782093425057e-188,
+      "pp": 45.31291926538288,
+      "z": 29.29779035469976
+    },
+    "item_cluster": {
+      "clusters": 4936,
+      "groups": [
+        3447,
+        1491
+      ],
+      "pp": 45.30262515038009,
+      "shared": 2,
+      "shared_mean_pp": 0.0,
+      "shared_pp": 0.0
+    },
+    "source_cluster": {
+      "clusters": 3945,
+      "groups": [
+        2653,
+        1407
+      ],
+      "percentile95": [
+        42.68748185659452,
+        47.88820575031132
+      ],
+      "pp": 45.30262515038009,
+      "shared": 115,
+      "shared_mean_pp": 34.20289855072464,
+      "shared_pp": 34.75475033141848,
+      "valid": 4000
+    },
+    "two_way": {
+      "cluster_counts": [
+        3945,
+        40,
+        4822
+      ],
+      "n": [
+        3447,
+        1491
+      ],
+      "normal95": [
+        40.0566,
+        50.5486
+      ],
+      "pp": 45.302625,
+      "se": 2.67657
+    },
+    "worker": {
+      "clusters": 40,
+      "groups": [
+        40,
+        17
+      ],
+      "percentile95": [
+        39.43796518147586,
+        49.71376117637713
+      ],
+      "pp": 45.31291926538288,
+      "shared": 17,
+      "shared_mean_pp": 35.96197649114828,
+      "shared_pp": 37.55590925912591,
+      "valid": 4000
+    }
+  },
+  "counter_minus_claim": {
+    "iid": {
+      "p": 2.066706804899779e-46,
+      "pp": 39.04357001471075,
+      "z": 14.303971483695795
+    },
+    "source_cluster": {
+      "clusters": 2898,
+      "groups": [
+        258,
+        2653
+      ],
+      "percentile95": [
+        37.17076432695093,
+        40.89855072463769
+      ],
+      "pp": 39.04357001471075,
+      "shared": 13,
+      "shared_mean_pp": 42.30769230769231,
+      "shared_pp": 40.0,
+      "valid": 4000
+    },
+    "two_way": {
+      "cluster_counts": [
+        2898,
+        40,
+        3669
+      ],
+      "n": [
+        339,
+        3447
+      ],
+      "normal95": [
+        34.2031,
+        43.8841
+      ],
+      "pp": 39.04357,
+      "se": 2.469695
+    },
+    "worker": {
+      "clusters": 40,
+      "groups": [
+        24,
+        40
+      ],
+      "percentile95": [
+        34.88969556986613,
+        44.48302469135802
+      ],
+      "pp": 39.04357001471075,
+      "shared": 24,
+      "shared_mean_pp": 44.75363083854888,
+      "shared_pp": 35.800979852861225,
+      "valid": 4000
+    }
+  },
+  "coverage_pct": 52.73979439065775,
+  "disease": {
+    "counts": {
+      "Alzheimer's disease": [
+        7,
+        0.62
+      ],
+      "Crohn's disease": [
+        6,
+        0.53
+      ],
+      "Dravet syndrome": [
+        5,
+        0.45
+      ],
+      "High myopia": [
+        10,
+        0.89
+      ],
+      "alopecia": [
+        5,
+        0.45
+      ],
+      "amyloid": [
+        5,
+        0.45
+      ],
+      "arterial hypertension": [
+        10,
+        0.89
+      ],
+      "asthma": [
+        14,
+        1.25
+      ],
+      "ataxia": [
+        5,
+        0.45
+      ],
+      "autosomal dominant": [
+        17,
+        1.52
+      ],
+      "autosomal recessive": [
+        16,
+        1.43
+      ],
+      "axis": [
+        24,
+        2.14
+      ],
+      "brain tumor": [
+        5,
+        0.45
+      ],
+      "breast cancer": [
+        12,
+        1.07
+      ],
+      "carcinoma": [
+        15,
+        1.34
+      ],
+      "colon cancer": [
+        5,
+        0.45
+      ],
+      "diabetes": [
+        16,
+        1.43
+      ],
+      "epilepsy": [
+        8,
+        0.71
+      ],
+      "frontotemporal dementia": [
+        15,
+        1.34
+      ],
+      "glaucoma": [
+        6,
+        0.53
+      ],
+      "glioblastoma": [
+        60,
+        5.35
+      ],
+      "glioma": [
+        46,
+        4.1
+      ],
+      "heart failure": [
+        5,
+        0.45
+      ],
+      "hematuria": [
+        5,
+        0.45
+      ],
+      "hypercholesterolemia": [
+        7,
+        0.62
+      ],
+      "hypertriglyceridemia": [
+        6,
+        0.53
+      ],
+      "hyperuricemia": [
+        5,
+        0.45
+      ],
+      "hypoxia": [
+        12,
+        1.07
+      ],
+      "leukemia": [
+        18,
+        1.6
+      ],
+      "male infertility": [
+        8,
+        0.71
+      ],
+      "melanoma": [
+        20,
+        1.78
+      ],
+      "multiple myeloma": [
+        31,
+        2.76
+      ],
+      "nephrotic syndrome": [
+        6,
+        0.53
+      ],
+      "obesity": [
+        7,
+        0.62
+      ],
+      "osteoarthritis": [
+        13,
+        1.16
+      ],
+      "oxidative stress": [
+        25,
+        2.23
+      ],
+      "pain": [
+        6,
+        0.53
+      ],
+      "prostate cancer": [
+        10,
+        0.89
+      ],
+      "proteinuria": [
+        5,
+        0.45
+      ],
+      "psoriasis": [
+        6,
+        0.53
+      ],
+      "pulmonary tuberculosis": [
+        6,
+        0.53
+      ],
+      "retinitis pigmentosa": [
+        7,
+        0.62
+      ],
+      "rheumatoid arthritis": [
+        5,
+        0.45
+      ],
+      "sarcoma": [
+        6,
+        0.53
+      ],
+      "schizophrenia": [
+        8,
+        0.71
+      ],
+      "sepsis": [
+        7,
+        0.62
+      ],
+      "spinal muscular atrophy": [
+        5,
+        0.45
+      ],
+      "tuberculosis": [
+        57,
+        5.08
+      ],
+      "vascular calcification": [
+        5,
+        0.45
+      ]
+    },
+    "n": 1122,
+    "unique": 406
+  },
+  "entity": {
+    "counts": {
+      "BRCA2": [
+        6,
+        0.53
+      ],
+      "CD4": [
+        8,
+        0.71
+      ],
+      "CFTR": [
+        9,
+        0.8
+      ],
+      "COL1A2": [
+        5,
+        0.45
+      ],
+      "CRP": [
+        10,
+        0.89
+      ],
+      "MPO": [
+        5,
+        0.45
+      ],
+      "NF1": [
+        7,
+        0.62
+      ],
+      "NLRP3": [
+        5,
+        0.45
+      ],
+      "PCSK9": [
+        6,
+        0.53
+      ],
+      "PTH": [
+        6,
+        0.53
+      ],
+      "rifampicin": [
+        7,
+        0.62
+      ]
+    },
+    "n": 1122,
+    "unique": 867
+  },
+  "extreme_gap_pp": 0.5953677428455251,
+  "matched_items": [
+    {
+      "claim": [
+        "rejected",
+        "no-agreement"
+      ],
+      "recheck": [
+        "rejected",
+        "not-disjoint"
+      ]
+    },
+    {
+      "claim": [
+        "rejected",
+        "no-agreement"
+      ],
+      "recheck": [
+        "rejected",
+        "not-disjoint"
+      ]
+    }
+  ],
+  "overall": [
+    2658,
+    5284,
+    50.3,
+    48.95,
+    51.65
+  ],
+  "relation": {
+    "counts": {
+      "activates": [
+        104,
+        7.13
+      ],
+      "associated_with": [
+        850,
+        58.3
+      ],
+      "binds": [
+        70,
+        4.8
+      ],
+      "causes": [
+        130,
+        8.92
+      ],
+      "inhibits": [
+        126,
+        8.64
+      ],
+      "modulates": [
+        159,
+        10.91
+      ],
+      "treats": [
+        19,
+        1.3
+      ]
+    },
+    "n": 1458,
+    "unique": 7
+  },
+  "span_coverage": {
+    "limits/quoted": 1,
+    "none_found/no-quote": 337,
+    "not_stated/no-quote": 780,
+    "stated/quoted": 1458,
+    "stated_differently/quoted": 82
+  },
+  "spans": {
+    "matched": 2555,
+    "total": 2555,
+    "with_names": 1122,
+    "with_spans": 1541,
+    "without_spans": 1117
+  },
+  "stated": {
+    "counts": {
+      "not_stated": [
+        780,
+        33.62
+      ],
+      "stated": [
+        1458,
+        62.84
+      ],
+      "stated_differently": [
+        82,
+        3.53
+      ]
+    },
+    "n": 2320,
+    "unique": 3
+  },
+  "states": {
+    "abandoned": 22,
+    "available": 14,
+    "closed": 4656,
+    "leased": 7,
+    "lost": 36,
+    "passed": 2658,
+    "rejected": 2626
+  },
+  "workers": {
+    "active": 23,
+    "details": {
+      "W01": {
+        "mix": {
+          "claim": 81,
+          "counter": 2,
+          "paper": 1,
+          "recheck": 164
+        },
+        "n": 248,
+        "outlier_pct": 5.65,
+        "passes": 72,
+        "pct": 29.03,
+        "reasons": {
+          "": 72,
+          "copy": 1,
+          "excluded-pair": 12,
+          "no-agreement": 148,
+          "none-stated": 1,
+          "outlier": 14
+        }
+      },
+      "W07": {
+        "mix": {
+          "claim": 224,
+          "counter": 20
+        },
+        "n": 244,
+        "outlier_pct": 7.79,
+        "passes": 175,
+        "pct": 71.72,
+        "reasons": {
+          "": 175,
+          "no-agreement": 50,
+          "outlier": 19
+        }
+      },
+      "W08": {
+        "mix": {
+          "claim": 57,
+          "counter": 4,
+          "recheck": 98
+        },
+        "n": 159,
+        "outlier_pct": 6.29,
+        "passes": 51,
+        "pct": 32.08,
+        "reasons": {
+          "": 51,
+          "copy": 1,
+          "excluded-pair": 14,
+          "no-agreement": 82,
+          "not-disjoint": 1,
+          "outlier": 10
+        }
+      },
+      "W11": {
+        "mix": {
+          "claim": 51,
+          "counter": 3,
+          "recheck": 90
+        },
+        "n": 144,
+        "outlier_pct": 6.25,
+        "passes": 45,
+        "pct": 31.25,
+        "reasons": {
+          "": 45,
+          "excluded-pair": 12,
+          "no-agreement": 78,
+          "outlier": 9
+        }
+      },
+      "W12": {
+        "mix": {
+          "claim": 102,
+          "paper": 1,
+          "recheck": 91
+        },
+        "n": 194,
+        "outlier_pct": 4.64,
+        "passes": 60,
+        "pct": 30.93,
+        "reasons": {
+          "": 60,
+          "no-agreement": 124,
+          "none-stated": 1,
+          "outlier": 9
+        }
+      },
+      "W15": {
+        "mix": {
+          "claim": 282,
+          "counter": 23
+        },
+        "n": 305,
+        "outlier_pct": 6.23,
+        "passes": 219,
+        "pct": 71.8,
+        "reasons": {
+          "": 219,
+          "no-agreement": 67,
+          "outlier": 19
+        }
+      },
+      "W16": {
+        "mix": {
+          "claim": 319,
+          "counter": 36,
+          "recheck": 97
+        },
+        "n": 452,
+        "outlier_pct": 8.19,
+        "passes": 241,
+        "pct": 53.32,
+        "reasons": {
+          "": 241,
+          "copy": 1,
+          "excluded-pair": 11,
+          "no-agreement": 161,
+          "not-disjoint": 1,
+          "outlier": 37
+        }
+      },
+      "W17": {
+        "mix": {
+          "claim": 39,
+          "counter": 3,
+          "recheck": 69
+        },
+        "n": 111,
+        "outlier_pct": 7.21,
+        "passes": 40,
+        "pct": 36.04,
+        "reasons": {
+          "": 40,
+          "excluded-pair": 5,
+          "no-agreement": 58,
+          "outlier": 8
+        }
+      },
+      "W18": {
+        "mix": {
+          "claim": 34,
+          "counter": 3,
+          "recheck": 99
+        },
+        "n": 136,
+        "outlier_pct": 7.35,
+        "passes": 42,
+        "pct": 30.88,
+        "reasons": {
+          "": 42,
+          "copy": 1,
+          "excluded-pair": 12,
+          "no-agreement": 71,
+          "outlier": 10
+        }
+      },
+      "W19": {
+        "mix": {
+          "claim": 37,
+          "counter": 2,
+          "recheck": 89
+        },
+        "n": 128,
+        "outlier_pct": 7.03,
+        "passes": 41,
+        "pct": 32.03,
+        "reasons": {
+          "": 41,
+          "excluded-pair": 11,
+          "no-agreement": 67,
+          "outlier": 9
+        }
+      },
+      "W20": {
+        "mix": {
+          "claim": 439,
+          "counter": 94
+        },
+        "n": 533,
+        "outlier_pct": 13.51,
+        "passes": 425,
+        "pct": 79.74,
+        "reasons": {
+          "": 425,
+          "no-agreement": 36,
+          "outlier": 72
+        }
+      },
+      "W21": {
+        "mix": {
+          "claim": 229,
+          "counter": 23
+        },
+        "n": 252,
+        "outlier_pct": 7.54,
+        "passes": 164,
+        "pct": 65.08,
+        "reasons": {
+          "": 164,
+          "no-agreement": 69,
+          "outlier": 19
+        }
+      },
+      "W22": {
+        "mix": {
+          "claim": 230,
+          "counter": 26
+        },
+        "n": 256,
+        "outlier_pct": 6.64,
+        "passes": 176,
+        "pct": 68.75,
+        "reasons": {
+          "": 176,
+          "no-agreement": 63,
+          "outlier": 17
+        }
+      },
+      "W23": {
+        "mix": {
+          "claim": 91,
+          "paper": 1,
+          "recheck": 101
+        },
+        "n": 193,
+        "outlier_pct": 4.15,
+        "passes": 58,
+        "pct": 30.05,
+        "reasons": {
+          "": 58,
+          "no-agreement": 126,
+          "none-stated": 1,
+          "outlier": 8
+        }
+      },
+      "W24": {
+        "mix": {
+          "claim": 193,
+          "counter": 16
+        },
+        "n": 209,
+        "outlier_pct": 2.39,
+        "passes": 149,
+        "pct": 71.29,
+        "reasons": {
+          "": 149,
+          "no-agreement": 55,
+          "outlier": 5
+        }
+      },
+      "W25": {
+        "mix": {
+          "claim": 277,
+          "counter": 30,
+          "recheck": 9
+        },
+        "n": 316,
+        "outlier_pct": 4.75,
+        "passes": 202,
+        "pct": 63.92,
+        "reasons": {
+          "": 202,
+          "no-agreement": 99,
+          "outlier": 15
+        }
+      },
+      "W27": {
+        "mix": {
+          "claim": 89,
+          "counter": 17,
+          "recheck": 97
+        },
+        "n": 203,
+        "outlier_pct": 8.37,
+        "passes": 68,
+        "pct": 33.5,
+        "reasons": {
+          "": 68,
+          "excluded-pair": 8,
+          "no-agreement": 110,
+          "outlier": 17
+        }
+      },
+      "W34": {
+        "mix": {
+          "claim": 103,
+          "recheck": 93
+        },
+        "n": 196,
+        "outlier_pct": 5.61,
+        "passes": 61,
+        "pct": 31.12,
+        "reasons": {
+          "": 61,
+          "no-agreement": 124,
+          "outlier": 11
+        }
+      },
+      "W36": {
+        "mix": {
+          "claim": 64,
+          "recheck": 96
+        },
+        "n": 160,
+        "outlier_pct": 6.25,
+        "passes": 42,
+        "pct": 26.25,
+        "reasons": {
+          "": 42,
+          "excluded-pair": 1,
+          "no-agreement": 107,
+          "outlier": 10
+        }
+      },
+      "W37": {
+        "mix": {
+          "claim": 91,
+          "recheck": 95
+        },
+        "n": 186,
+        "outlier_pct": 5.38,
+        "passes": 52,
+        "pct": 27.96,
+        "reasons": {
+          "": 52,
+          "no-agreement": 124,
+          "outlier": 10
+        }
+      },
+      "W38": {
+        "mix": {
+          "claim": 74,
+          "recheck": 91
+        },
+        "n": 165,
+        "outlier_pct": 1.82,
+        "passes": 45,
+        "pct": 27.27,
+        "reasons": {
+          "": 45,
+          "copy": 1,
+          "no-agreement": 116,
+          "outlier": 3
+        }
+      },
+      "W39": {
+        "mix": {
+          "claim": 69,
+          "paper": 1,
+          "recheck": 83
+        },
+        "n": 153,
+        "outlier_pct": 5.88,
+        "passes": 42,
+        "pct": 27.45,
+        "reasons": {
+          "": 42,
+          "no-agreement": 101,
+          "none-stated": 1,
+          "outlier": 9
+        }
+      },
+      "W41": {
+        "mix": {
+          "claim": 23,
+          "counter": 1,
+          "paper": 2,
+          "recheck": 30
+        },
+        "n": 56,
+        "outlier_pct": 12.5,
+        "passes": 14,
+        "pct": 25.0,
+        "reasons": {
+          "": 14,
+          "excluded-pair": 4,
+          "no-agreement": 29,
+          "none-stated": 2,
+          "outlier": 7
+        }
       }
-    }
-  },
-  "relations_passed": {
-    "associated_with": 850,
-    "modulates": 159,
-    "causes": 130,
-    "inhibits": 126,
-    "activates": 104,
-    "binds": 70,
-    "treats": 19
-  },
-  "unique_diseases_passed": 406,
-  "unique_entities_passed": 867,
-  "active_workers_ge50": [
-    {
-      "worker": "reader-27",
-      "adjudicated": 533,
-      "passed": 425,
-      "pass_rate": 79.74,
-      "no_agree_rate": 6.75,
-      "outlier_rate": 13.51
     },
-    {
-      "worker": "reader-22",
-      "adjudicated": 305,
-      "passed": 219,
-      "pass_rate": 71.8,
-      "no_agree_rate": 21.97,
-      "outlier_rate": 6.23
-    },
-    {
-      "worker": "reader-15",
-      "adjudicated": 244,
-      "passed": 175,
-      "pass_rate": 71.72,
-      "no_agree_rate": 20.49,
-      "outlier_rate": 7.79
-    },
-    {
-      "worker": "reader-30",
-      "adjudicated": 209,
-      "passed": 149,
-      "pass_rate": 71.29,
-      "no_agree_rate": 26.32,
-      "outlier_rate": 2.39
-    },
-    {
-      "worker": "reader-29",
-      "adjudicated": 256,
-      "passed": 176,
-      "pass_rate": 68.75,
-      "no_agree_rate": 24.61,
-      "outlier_rate": 6.64
-    },
-    {
-      "worker": "reader-28",
-      "adjudicated": 252,
-      "passed": 164,
-      "pass_rate": 65.08,
-      "no_agree_rate": 27.38,
-      "outlier_rate": 7.54
-    },
-    {
-      "worker": "reader-31",
-      "adjudicated": 316,
-      "passed": 202,
-      "pass_rate": 63.92,
-      "no_agree_rate": 31.33,
-      "outlier_rate": 4.75
-    },
-    {
-      "worker": "reader-23",
-      "adjudicated": 452,
-      "passed": 241,
-      "pass_rate": 53.32,
-      "no_agree_rate": 35.62,
-      "outlier_rate": 8.19
-    },
-    {
-      "worker": "reader-24",
-      "adjudicated": 111,
-      "passed": 40,
-      "pass_rate": 36.04,
-      "no_agree_rate": 52.25,
-      "outlier_rate": 7.21
-    },
-    {
-      "worker": "reader-33",
-      "adjudicated": 203,
-      "passed": 68,
-      "pass_rate": 33.5,
-      "no_agree_rate": 54.19,
-      "outlier_rate": 8.37
-    },
-    {
-      "worker": "reader-16",
-      "adjudicated": 159,
-      "passed": 51,
-      "pass_rate": 32.08,
-      "no_agree_rate": 51.57,
-      "outlier_rate": 6.29
-    },
-    {
-      "worker": "reader-26",
-      "adjudicated": 128,
-      "passed": 41,
-      "pass_rate": 32.03,
-      "no_agree_rate": 52.34,
-      "outlier_rate": 7.03
-    },
-    {
-      "worker": "reader-19",
-      "adjudicated": 144,
-      "passed": 45,
-      "pass_rate": 31.25,
-      "no_agree_rate": 54.17,
-      "outlier_rate": 6.25
-    },
-    {
-      "worker": "reader-4",
-      "adjudicated": 196,
-      "passed": 61,
-      "pass_rate": 31.12,
-      "no_agree_rate": 63.27,
-      "outlier_rate": 5.61
-    },
-    {
-      "worker": "reader-2",
-      "adjudicated": 194,
-      "passed": 60,
-      "pass_rate": 30.93,
-      "no_agree_rate": 63.92,
-      "outlier_rate": 4.64
-    },
-    {
-      "worker": "reader-25",
-      "adjudicated": 136,
-      "passed": 42,
-      "pass_rate": 30.88,
-      "no_agree_rate": 52.21,
-      "outlier_rate": 7.35
-    },
-    {
-      "worker": "reader-3",
-      "adjudicated": 193,
-      "passed": 58,
-      "pass_rate": 30.05,
-      "no_agree_rate": 65.28,
-      "outlier_rate": 4.15
-    },
-    {
-      "worker": "reader-1",
-      "adjudicated": 248,
-      "passed": 72,
-      "pass_rate": 29.03,
-      "no_agree_rate": 59.68,
-      "outlier_rate": 5.65
-    },
-    {
-      "worker": "reader-6",
-      "adjudicated": 186,
-      "passed": 52,
-      "pass_rate": 27.96,
-      "no_agree_rate": 66.67,
-      "outlier_rate": 5.38
-    },
-    {
-      "worker": "reader-8",
-      "adjudicated": 153,
-      "passed": 42,
-      "pass_rate": 27.45,
-      "no_agree_rate": 66.01,
-      "outlier_rate": 5.88
-    },
-    {
-      "worker": "reader-7",
-      "adjudicated": 165,
-      "passed": 45,
-      "pass_rate": 27.27,
-      "no_agree_rate": 70.3,
-      "outlier_rate": 1.82
-    },
-    {
-      "worker": "reader-5",
-      "adjudicated": 160,
-      "passed": 42,
-      "pass_rate": 26.25,
-      "no_agree_rate": 66.88,
-      "outlier_rate": 6.25
-    },
-    {
-      "worker": "root",
-      "adjudicated": 56,
-      "passed": 14,
-      "pass_rate": 25.0,
-      "no_agree_rate": 51.79,
-      "outlier_rate": 12.5
-    }
-  ]
+    "high": 79.73733583489681,
+    "low": 25.0,
+    "mean": 43.32449964830886,
+    "sd": 18.800930765452435,
+    "total": 40
+  }
 }

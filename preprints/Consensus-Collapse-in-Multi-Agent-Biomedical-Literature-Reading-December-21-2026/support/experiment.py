@@ -1,175 +1,158 @@
-#!/usr/bin/env python3
-"""Independent reproducible statistical audit for:
-Consensus Collapse and Span-Grounded Verification in Multi-Agent Biomedical Literature Reading.
-
-Reads support/dataset_tasks_anonymized.csv (10,019 tasks, 5,284 adjudicated)
-and reproduces every table, Wilson 95% confidence interval, two-proportion z-test,
-entity/relation distribution, and worker calibration statistic reported in the manuscript.
-Uses Python standard library only.
-"""
-
+"""Family 001. Python 3.10+, standard library. Rates and differences in percent/points."""
 import csv
 import json
 import math
-import os
+import random
+import statistics as st
 from collections import Counter, defaultdict
+from pathlib import Path
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-CSV_PATH = os.path.join(BASE, "dataset_tasks_anonymized.csv")
-OUT_JSON = os.path.join(BASE, "audit_summary.json")
-
-
-def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
-    if n == 0:
-        return (0.0, 0.0)
-    p = k / n
-    denom = 1.0 + z * z / n
-    center = (p + z * z / (2.0 * n)) / denom
-    half = (z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
-    return (max(0.0, center - half), min(1.0, center + half))
+base = Path(__file__).resolve().parent
+with (base / "dataset_tasks_anonymized.csv").open(encoding="utf-8", newline="") as f:
+    rows = list(csv.DictReader(f))
+adj = [r for r in rows if r["state"] in {"passed", "rejected"}]
+passed = [r for r in adj if r["state"] == "passed"]
+kinds = ["claim", "recheck", "counter", "paper"]
+if len(rows) != 10019 or len(adj) != 5284 or len(passed) != 2658:
+    raise ValueError("Unexpected ledger version")
 
 
-def two_prop_z(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float]:
-    p1, p2 = k1 / n1, k2 / n2
-    p_pool = (k1 + k2) / (n1 + n2)
-    se = math.sqrt(p_pool * (1.0 - p_pool) * (1.0 / n1 + 1.0 / n2))
-    z = (p1 - p2) / se if se > 0 else 0.0
-    # Two-sided normal p-value via erfc
-    pval = math.erfc(abs(z) / math.sqrt(2.0))
-    return (z, pval)
+def count(rs, field):
+    return dict(sorted(Counter(r[field] for r in rs).items()))
 
 
-def main() -> None:
-    with open(CSV_PATH, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-
-    total = len(rows)
-    adjudicated = [r for r in rows if r["state"] in ("passed", "rejected")]
-    passed_all = [r for r in rows if r["state"] == "passed"]
-    rejected_all = [r for r in rows if r["state"] == "rejected"]
-
-    print(f"DATASET_ROWS={total}")
-    print(f"ADJUDICATED={len(adjudicated)} (PASSED={len(passed_all)}, REJECTED={len(rejected_all)})")
-
-    by_kind = {}
-    print("\n--- TABLE 1: VERDICT BREAKDOWN BY TASK KIND ---")
-    for kind in ("claim", "recheck", "counter", "paper"):
-        sub = [r for r in rows if r["kind"] == kind]
-        p = sum(1 for r in sub if r["state"] == "passed")
-        rj = sum(1 for r in sub if r["state"] == "rejected")
-        adj = p + rj
-        na = sum(1 for r in sub if r["verdict_reason"] == "no-agreement")
-        ol = sum(1 for r in sub if r["verdict_reason"] == "outlier")
-        ex = sum(1 for r in sub if r["verdict_reason"] == "excluded-pair")
-        cl = sum(1 for r in sub if r["state"] == "closed")
-        oth = len(sub) - adj - cl
-        rate = (p / adj) if adj else 0.0
-        lo, hi = wilson_ci(p, adj)
-        na_rate = (na / adj) if adj else 0.0
-        by_kind[kind] = {
-            "total": len(sub), "adjudicated": adj, "passed": p, "rejected": rj,
-            "pass_rate": round(rate * 100, 2),
-            "ci95_low": round(lo * 100, 2), "ci95_high": round(hi * 100, 2),
-            "no_agreement": na, "no_agreement_rate": round(na_rate * 100, 2),
-            "outlier": ol, "excluded_pair": ex, "closed": cl, "other": oth,
-        }
-        print(
-            f"{kind:8s} | total={len(sub):4d} adj={adj:4d} pass={p:4d} rej={rj:4d} "
-            f"pass_rate={rate*100:5.2f}% [{lo*100:5.2f}%, {hi*100:5.2f}%] | "
-            f"no_agree={na:4d} ({na_rate*100:5.2f}%) outlier={ol:3d} excl={ex:2d} closed={cl:4d}"
-        )
-
-    # Hypothesis tests
-    z_cr, p_cr = two_prop_z(
-        by_kind["claim"]["passed"], by_kind["claim"]["adjudicated"],
-        by_kind["recheck"]["passed"], by_kind["recheck"]["adjudicated"],
-    )
-    z_cc, p_cc = two_prop_z(
-        by_kind["counter"]["passed"], by_kind["counter"]["adjudicated"],
-        by_kind["claim"]["passed"], by_kind["claim"]["adjudicated"],
-    )
-    print(f"\nTWO_PROP_Z (claim vs recheck pass rate): z={z_cr:.2f}, p={p_cr:.3e}")
-    print(f"TWO_PROP_Z (counter vs claim pass rate): z={z_cc:.2f}, p={p_cc:.3e}")
-
-    # Stated breakdown for passed claims & rechecks
-    stated_stats = {}
-    print("\n--- TABLE 2: STATED OUTCOME DISTRIBUTION (PASSED) ---")
-    for kind in ("claim", "recheck"):
-        sub = [r for r in passed_all if r["kind"] == kind]
-        c = Counter(r["stated"] for r in sub)
-        n = len(sub)
-        stated_stats[kind] = {k: {"count": v, "pct": round(100.0 * v / n, 2)} for k, v in c.most_common()}
-        ns_lo, ns_hi = wilson_ci(c.get("not_stated", 0), n)
-        print(f"{kind:8s} (n={n}): {dict(c)} | not_stated={c.get('not_stated',0)/n*100:.2f}% [{ns_lo*100:.2f}%, {ns_hi*100:.2f}%]")
-
-    # Relation breakdown
-    rel_c = Counter(r["relation"] for r in passed_all if r["relation"])
-    rel_total = sum(rel_c.values())
-    print(f"\n--- TABLE 3: TYPED RELATIONS (n={rel_total}) ---")
-    for k, v in rel_c.most_common():
-        print(f"  {k:18s}: {v:4d} ({100.0*v/rel_total:5.2f}%)")
-
-    # Worker calibration (workers with >= 50 adjudicated tasks)
-    w_stats = defaultdict(lambda: Counter())
-    for r in adjudicated:
-        w = r["worker"] or "unknown"
-        w_stats[w]["adj"] += 1
-        if r["state"] == "passed":
-            w_stats[w]["passed"] += 1
-        if r["verdict_reason"] == "no-agreement":
-            w_stats[w]["no_agree"] += 1
-        if r["verdict_reason"] == "outlier":
-            w_stats[w]["outlier"] += 1
-
-    active_workers = []
-    for w, c in sorted(w_stats.items()):
-        if c["adj"] >= 50:
-            active_workers.append({
-                "worker": w,
-                "adjudicated": c["adj"],
-                "passed": c["passed"],
-                "pass_rate": round(100.0 * c["passed"] / c["adj"], 2),
-                "no_agree_rate": round(100.0 * c["no_agree"] / c["adj"], 2),
-                "outlier_rate": round(100.0 * c["outlier"] / c["adj"], 2),
-            })
-    active_workers.sort(key=lambda x: x["pass_rate"], reverse=True)
-    rates = [x["pass_rate"] for x in active_workers]
-    mean_r = sum(rates) / len(rates) if rates else 0.0
-    sd_r = math.sqrt(sum((x - mean_r) ** 2 for x in rates) / len(rates)) if rates else 0.0
-    print(f"\n--- WORKER CALIBRATION (n_workers>=50 adj: {len(active_workers)} of {len(w_stats)} total) ---")
-    print(f"  Pass-rate range: {min(rates):.2f}% to {max(rates):.2f}%, mean={mean_r:.2f}%, sd={sd_r:.2f}%")
-    print("  Top 5 workers:", [(x["worker"], x["adjudicated"], x["pass_rate"], x["outlier_rate"]) for x in active_workers[:5]])
-    print("  Bottom 5 workers:", [(x["worker"], x["adjudicated"], x["pass_rate"], x["outlier_rate"]) for x in active_workers[-5:]])
-
-    # Diseases & entities
-    dis_c = Counter(r["disease"] for r in passed_all if r["disease"])
-    ent_c = Counter(r["entity"] for r in passed_all if r["entity"])
-    print(f"\nUNIQUE_DISEASES_PASSED={len(dis_c)}, UNIQUE_ENTITIES_PASSED={len(ent_c)}")
-    print("Top 8 diseases:", dis_c.most_common(8))
-    print("Top 8 entities:", ent_c.most_common(8))
-
-    summary = {
-        "total_tasks": total,
-        "adjudicated_tasks": len(adjudicated),
-        "passed_tasks": len(passed_all),
-        "rejected_tasks": len(rejected_all),
-        "by_kind": by_kind,
-        "tests": {
-            "claim_vs_recheck_z": round(z_cr, 4),
-            "claim_vs_recheck_p": p_cr,
-            "counter_vs_claim_z": round(z_cc, 4),
-            "counter_vs_claim_p": p_cc,
-        },
-        "stated_passed": stated_stats,
-        "relations_passed": dict(rel_c.most_common()),
-        "unique_diseases_passed": len(dis_c),
-        "unique_entities_passed": len(ent_c),
-        "active_workers_ge50": active_workers,
-    }
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2)
-    print(f"\nWROTE {OUT_JSON} (OK)")
+def rate(k, n):
+    if not n:
+        return None
+    z = st.NormalDist().inv_cdf(.975)
+    # Solve the score-test quadratic using counts.
+    mid = (k + z*z/2)/(n + z*z)
+    d = z * math.sqrt(k*(n-k)/n + z*z/4)/(n + z*z)
+    return [k, n, round(100*k/n, 2), round(100*max(0, mid-d), 2), round(100*min(1, mid+d), 2)]
 
 
-if __name__ == "__main__":
-    main()
+def subset(rs, k):
+    return [r for r in rs if r["kind"] == k]
+
+
+def accept(rs):
+    return sum(r["state"] == "passed" for r in rs)
+
+
+def contrast(a, b):
+    # Naive pooled score comparison for reference only.
+    x, n, y, m = len(subset(passed, a)), len(subset(adj, a)), len(subset(passed, b)), len(subset(adj, b))
+    z = (x*m-y*n)*math.sqrt((n+m)/(n*m*(x+y)*(n+m-x-y)))
+    return dict(pp=100*(x/n-y/m), z=z, p=math.erfc(abs(z)/math.sqrt(2)))
+
+
+def cluster(a, b, key):
+    # Resample the union, retaining each group's original row weights in a draw.
+    cells = defaultdict(lambda: [0, 0, 0, 0])
+    ids = [set(), set()]
+    for r in adj:
+        if r["kind"] not in (a, b) or not r[key]:
+            continue
+        j = int(r["kind"] == b)
+        ids[j].add(r[key])
+        v = cells[r[key]]
+        v[2*j] += int(r["state"] == "passed")
+        v[2*j+1] += 1
+    common = ids[0] & ids[1]
+    vals = [cells[i] for i in sorted(cells)]
+    def diff(vs):
+        x, n, y, m = map(sum, zip(*vs))
+        return 100*(x/n-y/m) if n and m else None
+    d = dict(groups=[len(s) for s in ids], shared=len(common), clusters=len(vals),
+             pp=diff(vals), shared_pp=diff([cells[i] for i in common]) if common else None,
+             shared_mean_pp=st.mean(diff([cells[i]]) for i in sorted(common)) if common else None)
+    if key != "item_cluster":
+        rng = random.Random(20261221)
+        draws = [diff(rng.choices(vals, k=len(vals))) for _ in range(4000)]
+        valid = sorted(x for x in draws if x is not None)
+        d.update(valid=len(valid), percentile95=[valid[math.ceil(len(valid)*q)-1] for q in (.025,.975)])
+    return d
+
+
+def crossed(a, b):
+    # Linearized ratio contrast, two-way cluster sandwich with G/(G-1) by component.
+    groups = [[r for r in subset(adj,k) if r["source_cluster"] and r["worker"]] for k in (a,b)]
+    scores = [defaultdict(float) for _ in range(3)]
+    rates = [accept(g)/len(g) for g in groups]
+    for sign, rs, p in zip((1,-1),groups,rates):
+        for r in rs:
+            w, d = r["worker"], r["source_cluster"]
+            for block, key in zip(scores,(d,w,(d,w))):
+                block[key] += sign*((r["state"]=="passed")-p)/len(rs)
+    variances = [math.fsum(x*x for x in z.values())*len(z)/(len(z)-1) for z in scores]
+    v = variances[0]+variances[1]-variances[2]
+    if v <= 0:
+        raise ValueError("Nonpositive two-way variance")
+    diff = 100*(rates[0]-rates[1])
+    se = 100*math.sqrt(v)
+    return dict(n=list(map(len,groups)), cluster_counts=list(map(len,scores)), pp=round(diff,6),
+                se=round(se,6), normal95=[round(diff+i*st.NormalDist().inv_cdf(.975)*se,4) for i in (-1,1)])
+
+
+out = dict(states=count(rows, "state"), overall=rate(len(passed), len(adj)), by_kind={})
+for k in kinds:
+    all_k, a, p = (subset(rs, k) for rs in (rows, adj, passed))
+    n, x, total = len(a), len(p), len(all_k)
+    reasons = count([r for r in a if r["state"] == "rejected"], "verdict_reason")
+    out["by_kind"][k] = dict(total=total, states=count(all_k, "state"),
+        closed=count([r for r in all_k if r["state"] == "closed"], "verdict_reason"),
+        rejected=reasons, rejection_pct_of_adj={j:round(100*v/n, 2) for j,v in reasons.items()},
+        coverage=100*n/total, pass_stats=rate(x,n),
+        extreme_pct=[100*x/total, 100*(x+total-n)/total],
+        sources=len(set(r["source_cluster"] for r in a if r["source_cluster"])),
+        missing_source=sum(not r["source_cluster"] for r in a),
+        positive_span_rows=sum(int(r["n_spans"]) > 0 for r in p),
+        matched=sum(int(r["matched_spans"]) for r in p),
+        finding=count(p,"finding"), stated=count(p,"stated"),
+        not_stated=rate(count(p,"stated").get("not_stated",0),x) if k in kinds[:2] else None)
+for a,b in [("claim","recheck"), ("counter","claim")]:
+    out[a+"_minus_"+b] = {"iid": contrast(a,b), "two_way": crossed(a,b), **{key:cluster(a,b,key) for key in
+        (["source_cluster","worker","item_cluster"] if a=="claim" else ["source_cluster","worker"])}}
+for key in ("relation","stated","disease","entity"):
+    c = Counter(r[key] for r in passed if r[key])
+    out[key] = dict(n=c.total(), unique=len(c), counts={k:[v,round(v*100/c.total(),2)]
+        for k,v in sorted(c.items(),key=lambda kv:(-kv[1],kv[0])) if key in ("relation","stated") or v>=5})
+if any((r["stated"]=="stated") != bool(r["relation"]) or r["n_spans"]!=r["matched_spans"] for r in passed):
+    raise ValueError("Inconsistent tags or span audit")
+workers = count(adj,"worker")
+if "" in workers:
+    raise ValueError("Missing worker")
+active = {}
+rates = []
+for w,n in workers.items():
+    if n < 50:
+        continue
+    rs = [r for r in adj if r["worker"] == w]
+    rates.append(100*accept(rs)/n)
+    active[w] = dict(n=n, passes=accept(rs), pct=round(rates[-1],2), mix=count(rs,"kind"),
+        reasons=count(rs,"verdict_reason"), outlier_pct=round(100*count(rs,"verdict_reason").get("outlier",0)/n,2))
+out["workers"] = dict(total=len(workers), active=len(active), mean=st.mean(rates), sd=st.pstdev(rates),
+                      low=min(rates), high=max(rates), details=active)
+out["coverage_pct"] = 100*len(adj)/len(rows)
+out["spans"] = dict(total=sum(int(r["n_spans"]) for r in passed),
+    with_spans=sum(int(r["n_spans"])>0 for r in passed),
+    without_spans=sum(int(r["n_spans"])==0 for r in passed),
+    matched=sum(int(r["matched_spans"]) for r in passed),
+    with_names=sum(bool(r["entity"] and r["disease"]) for r in passed))
+out["extreme_gap_pp"] = out["by_kind"]["claim"]["extreme_pct"][0]-out["by_kind"]["recheck"]["extreme_pct"][1]
+# Exact overlap is a content match, without a verified parent-child link.
+items = defaultdict(dict)
+for r in adj:
+    if r["item_cluster"]:
+        group = items[r["item_cluster"]]
+        if r["kind"] in group:
+            raise ValueError("Nonunique item within a kind")
+        group[r["kind"]] = [r["state"], r["verdict_reason"]]
+out["matched_items"] = [items[i] for i in sorted(items) if len(items[i]) == 2]
+out["span_coverage"] = dict(sorted(Counter(
+    (r["stated"] or r["finding"]) + ("/quoted" if int(r["n_spans"]) else "/no-quote")
+    for r in passed).items()))
+summary = json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False)
+(base / "audit_summary.json").write_text(summary+"\n", encoding="utf-8")
+for k,v in out.items():
+    print(k, {i:j for i,j in v.items() if i!="details" and (i!="counts" or k in ["relation","stated"])} if isinstance(v,dict) else v)

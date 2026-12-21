@@ -1,21 +1,15 @@
-# Consensus Collapse and Span-Grounded Verification in Multi-Agent Biomedical Literature Reading
+# Task Selection and Agreement in Multi-Agent Biomedical Literature Reading
 
-Shaoxun Fang and AI Assistant — December 21, 2026
+Shaoxun Fang and AI Assistant<br>
+Westlake University<br>
+fangshaoxun@westlake.edu.cn
 
-## Overview
-An empirical audit of 10,019 distributed biomedical literature-reading tasks (5,284 adjudicated; 2,658 consensus-passed, 2,626 rejected) across 40 autonomous reader agents on the OpenGoat Rare Diseases (`rd`) benchmark.
+21 December 2026 · Family 001 · Unreviewed manuscript
 
-**Medical Disclaimer:** All audited records certify text-reading provenance only. Nothing in this manuscript or dataset establishes clinical safety, therapeutic efficacy, or medical advice.
+Among adjudicated tasks, 2,091 of 3,447 claims and 229 of 1,492 rechecks passed. Only two source–subject–object combinations occur in both groups. Selection precludes interpreting this contrast as a rechecking effect. These are workflow outcomes with no clinical use.
 
-## Key Verified Findings
-- **Recheck consensus collapse:** Pass rate drops from **60.66%** (`claim`, 2,091/3,447; 95% CI [59.02%, 62.28%]) to **15.35%** (`recheck`, 229/1,492; 95% CI [13.61%, 17.27%]; $z = 29.30$, $p = 1.11 \times 10^{-188}$), with **73.99%** `no-agreement` (1,104/1,492).
-- **Contradiction verification asymmetry:** `counter` tasks achieve **99.71%** consensus (338/339; 95% CI [98.35%, 99.95%]; $z = 14.30$, $p = 2.07 \times 10^{-46}$ vs. `claim`) with zero `no-agreement` failures, whereas exhaustive whole-paper extraction (`paper`) passes 0/6 adjudicated attempts.
-- **Co-occurrence false positives:** **34.15%** (714/2,091) of consensus-passed claims resolve to `not_stated`; among 1,458 typed relations, `associated_with` accounts for **58.30%** while therapeutic `treats` accounts for only **1.30%** (19/1,458).
+[PDF](article.pdf) · [LaTeX](build/source/main.tex) · [Citation](citation.bib) · [Verification](support/verification.md) · [Package](../../submission/Consensus-Collapse-in-Multi-Agent-Biomedical-Literature-Reading/submission-guide.md)
 
-## Files
-- `article.pdf` — Compiled preprint PDF (`amsart`, `tectonic`)
-- `build/source/main.tex` — Self-contained LaTeX source (with native TikZ/pgfplots vector figure)
-- `support/dataset_tasks_anonymized.csv` — Anonymized 10,019-row task audit dataset
-- `support/experiment.py` — Zero-dependency Python 3 reproduction script
-- `support/experiment.log` & `support/audit_summary.json` — Verified statistical output
-- `support/verification.md` — Independent verification checklist
+Run `python3 support/experiment.py` here. The directory retains its original name for stable links.
+
+[Metadata](support/dataset_tasks_anonymized.csv) · [Results](support/audit_summary.json)

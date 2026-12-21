@@ -4,6 +4,8 @@ title: "Medicine: Biomedical Literature Verification and Multi-Agent Audit Resea
 authors:
   - family-names: "Fang"
     given-names: "Shaoxun"
+    affiliation: Westlake University
+    email: fangshaoxun@westlake.edu.cn
   - name: "AI Assistant"
 date-released: 2026-12-21
 url: "https://github.com/ShakeCrane/Medicine"

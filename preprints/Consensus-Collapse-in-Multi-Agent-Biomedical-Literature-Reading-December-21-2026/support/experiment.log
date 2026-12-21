@@ -1,35 +1,15 @@
-DATASET_ROWS=10019
-ADJUDICATED=5284 (PASSED=2658, REJECTED=2626)
-
---- TABLE 1: VERDICT BREAKDOWN BY TASK KIND ---
-claim    | total=6048 adj=3447 pass=2091 rej=1356 pass_rate=60.66% [59.02%, 62.28%] | no_agree=1053 (30.55%) outlier=301 excl= 0 closed=2541
-recheck  | total=1913 adj=1492 pass= 229 rej=1263 pass_rate=15.35% [13.61%, 17.27%] | no_agree=1104 (73.99%) outlier= 64 excl=90 closed= 417
-counter  | total=2021 adj= 339 pass= 338 rej=   1 pass_rate=99.71% [98.35%, 99.95%] | no_agree=   0 ( 0.00%) outlier=  1 excl= 0 closed=1674
-paper    | total=  37 adj=   6 pass=   0 rej=   6 pass_rate= 0.00% [ 0.00%, 39.03%] | no_agree=   0 ( 0.00%) outlier=  0 excl= 0 closed=  24
-
-TWO_PROP_Z (claim vs recheck pass rate): z=29.30, p=1.107e-188
-TWO_PROP_Z (counter vs claim pass rate): z=14.30, p=2.067e-46
-
---- TABLE 2: STATED OUTCOME DISTRIBUTION (PASSED) ---
-claim    (n=2091): {'not_stated': 714, 'stated': 1305, 'stated_differently': 72} | not_stated=34.15% [32.14%, 36.21%]
-recheck  (n=229): {'stated': 153, 'not_stated': 66, 'stated_differently': 10} | not_stated=28.82% [23.34%, 35.00%]
-
---- TABLE 3: TYPED RELATIONS (n=1458) ---
-  associated_with   :  850 (58.30%)
-  modulates         :  159 (10.91%)
-  causes            :  130 ( 8.92%)
-  inhibits          :  126 ( 8.64%)
-  activates         :  104 ( 7.13%)
-  binds             :   70 ( 4.80%)
-  treats            :   19 ( 1.30%)
-
---- WORKER CALIBRATION (n_workers>=50 adj: 23 of 40 total) ---
-  Pass-rate range: 25.00% to 79.74%, mean=43.32%, sd=18.80%
-  Top 5 workers: [('reader-27', 533, 79.74, 13.51), ('reader-22', 305, 71.8, 6.23), ('reader-15', 244, 71.72, 7.79), ('reader-30', 209, 71.29, 2.39), ('reader-29', 256, 68.75, 6.64)]
-  Bottom 5 workers: [('reader-6', 186, 27.96, 5.38), ('reader-8', 153, 27.45, 5.88), ('reader-7', 165, 27.27, 1.82), ('reader-5', 160, 26.25, 6.25), ('root', 56, 25.0, 12.5)]
-
-UNIQUE_DISEASES_PASSED=406, UNIQUE_ENTITIES_PASSED=867
-Top 8 diseases: [('glioblastoma', 60), ('tuberculosis', 57), ('glioma', 46), ('multiple myeloma', 31), ('oxidative stress', 25), ('axis', 24), ('melanoma', 20), ('leukemia', 18)]
-Top 8 entities: [('CRP', 10), ('CFTR', 9), ('CD4', 8), ('NF1', 7), ('rifampicin', 7), ('BRCA2', 6), ('PTH', 6), ('PCSK9', 6)]
-
-WROTE /mnt/data1t/Research/Docs/Medicine/preprints/Consensus-Collapse-in-Multi-Agent-Biomedical-Literature-Reading-December-21-2026/support/audit_summary.json (OK)
+states {'abandoned': 22, 'available': 14, 'closed': 4656, 'leased': 7, 'lost': 36, 'passed': 2658, 'rejected': 2626}
+overall [2658, 5284, 50.3, 48.95, 51.65]
+by_kind {'claim': {'total': 6048, 'states': {'abandoned': 15, 'available': 14, 'closed': 2541, 'lost': 31, 'passed': 2091, 'rejected': 1356}, 'closed': {'door-unreachable': 2, 'network-error': 2, 'not-open': 117, 'own-read': 3, 'race-cap': 1576, 'task-settled': 827, 'unknown-task': 14}, 'rejected': {'copy': 2, 'no-agreement': 1053, 'outlier': 301}, 'rejection_pct_of_adj': {'copy': 0.06, 'no-agreement': 30.55, 'outlier': 8.73}, 'coverage': 56.99404761904762, 'pass_stats': [2091, 3447, 60.66, 59.02, 62.28], 'extreme_pct': [34.573412698412696, 77.57936507936508], 'sources': 2653, 'missing_source': 0, 'positive_span_rows': 1377, 'matched': 2293, 'finding': {'': 2091}, 'stated': {'not_stated': 714, 'stated': 1305, 'stated_differently': 72}, 'not_stated': [714, 2091, 34.15, 32.14, 36.21]}, 'recheck': {'total': 1913, 'states': {'abandoned': 4, 'closed': 417, 'passed': 229, 'rejected': 1263}, 'closed': {'not-open': 28, 'own-read': 289, 'race-cap': 90, 'set-full': 1, 'task-settled': 9}, 'rejected': {'copy': 3, 'excluded-pair': 90, 'no-agreement': 1104, 'not-disjoint': 2, 'outlier': 64}, 'rejection_pct_of_adj': {'copy': 0.2, 'excluded-pair': 6.03, 'no-agreement': 73.99, 'not-disjoint': 0.13, 'outlier': 4.29}, 'coverage': 77.99268165185572, 'pass_stats': [229, 1492, 15.35, 13.61, 17.27], 'extreme_pct': [11.970726607422897, 33.97804495556717], 'sources': 1407, 'missing_source': 1, 'positive_span_rows': 163, 'matched': 260, 'finding': {'': 229}, 'stated': {'not_stated': 66, 'stated': 153, 'stated_differently': 10}, 'not_stated': [66, 229, 28.82, 23.34, 35.0]}, 'counter': {'total': 2021, 'states': {'abandoned': 3, 'closed': 1674, 'lost': 5, 'passed': 338, 'rejected': 1}, 'closed': {'lease-expired': 1, 'network-timeout': 2, 'race-cap': 649, 'task-settled': 1022}, 'rejected': {'outlier': 1}, 'rejection_pct_of_adj': {'outlier': 0.29}, 'coverage': 16.773874319643742, 'pass_stats': [338, 339, 99.71, 98.35, 99.95], 'extreme_pct': [16.724393864423554, 99.95051954477981], 'sources': 258, 'missing_source': 0, 'positive_span_rows': 1, 'matched': 2, 'finding': {'limits': 1, 'none_found': 337}, 'stated': {'': 338}, 'not_stated': None}, 'paper': {'total': 37, 'states': {'closed': 24, 'leased': 7, 'rejected': 6}, 'closed': {'not-open': 22, 'stale-old-paper': 2}, 'rejected': {'none-stated': 6}, 'rejection_pct_of_adj': {'none-stated': 100.0}, 'coverage': 16.216216216216218, 'pass_stats': [0, 6, 0.0, 0, 39.03], 'extreme_pct': [0.0, 83.78378378378379], 'sources': 6, 'missing_source': 0, 'positive_span_rows': 0, 'matched': 0, 'finding': {}, 'stated': {}, 'not_stated': None}}
+claim_minus_recheck {'iid': {'pp': 45.31291926538288, 'z': 29.29779035469976, 'p': 1.1065782093425057e-188}, 'two_way': {'n': [3447, 1491], 'cluster_counts': [3945, 40, 4822], 'pp': 45.302625, 'se': 2.67657, 'normal95': [40.0566, 50.5486]}, 'source_cluster': {'groups': [2653, 1407], 'shared': 115, 'clusters': 3945, 'pp': 45.30262515038009, 'shared_pp': 34.75475033141848, 'shared_mean_pp': 34.20289855072464, 'valid': 4000, 'percentile95': [42.68748185659452, 47.88820575031132]}, 'worker': {'groups': [40, 17], 'shared': 17, 'clusters': 40, 'pp': 45.31291926538288, 'shared_pp': 37.55590925912591, 'shared_mean_pp': 35.96197649114828, 'valid': 4000, 'percentile95': [39.43796518147586, 49.71376117637713]}, 'item_cluster': {'groups': [3447, 1491], 'shared': 2, 'clusters': 4936, 'pp': 45.30262515038009, 'shared_pp': 0.0, 'shared_mean_pp': 0.0}}
+counter_minus_claim {'iid': {'pp': 39.04357001471075, 'z': 14.303971483695795, 'p': 2.066706804899779e-46}, 'two_way': {'n': [339, 3447], 'cluster_counts': [2898, 40, 3669], 'pp': 39.04357, 'se': 2.469695, 'normal95': [34.2031, 43.8841]}, 'source_cluster': {'groups': [258, 2653], 'shared': 13, 'clusters': 2898, 'pp': 39.04357001471075, 'shared_pp': 40.0, 'shared_mean_pp': 42.30769230769231, 'valid': 4000, 'percentile95': [37.17076432695093, 40.89855072463769]}, 'worker': {'groups': [24, 40], 'shared': 24, 'clusters': 40, 'pp': 39.04357001471075, 'shared_pp': 35.800979852861225, 'shared_mean_pp': 44.75363083854888, 'valid': 4000, 'percentile95': [34.88969556986613, 44.48302469135802]}}
+relation {'n': 1458, 'unique': 7, 'counts': {'associated_with': [850, 58.3], 'modulates': [159, 10.91], 'causes': [130, 8.92], 'inhibits': [126, 8.64], 'activates': [104, 7.13], 'binds': [70, 4.8], 'treats': [19, 1.3]}}
+stated {'n': 2320, 'unique': 3, 'counts': {'stated': [1458, 62.84], 'not_stated': [780, 33.62], 'stated_differently': [82, 3.53]}}
+disease {'n': 1122, 'unique': 406}
+entity {'n': 1122, 'unique': 867}
+workers {'total': 40, 'active': 23, 'mean': 43.32449964830886, 'sd': 18.800930765452435, 'low': 25.0, 'high': 79.73733583489681}
+coverage_pct 52.73979439065775
+spans {'total': 2555, 'with_spans': 1541, 'without_spans': 1117, 'matched': 2555, 'with_names': 1122}
+extreme_gap_pp 0.5953677428455251
+matched_items [{'recheck': ['rejected', 'not-disjoint'], 'claim': ['rejected', 'no-agreement']}, {'recheck': ['rejected', 'not-disjoint'], 'claim': ['rejected', 'no-agreement']}]
+span_coverage {'limits/quoted': 1, 'none_found/no-quote': 337, 'not_stated/no-quote': 780, 'stated/quoted': 1458, 'stated_differently/quoted': 82}

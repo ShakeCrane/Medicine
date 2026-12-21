@@ -1,184 +1,197 @@
 \documentclass[11pt,a4paper]{amsart}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepackage{hyperref}
-\usepackage[margin=1in]{geometry}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue,
-  pdftitle={Consensus Collapse and Span-Grounded Verification in Multi-Agent Biomedical Literature Reading},
-  pdfauthor={Shaoxun Fang and AI Assistant}
-}
-
-\newtheorem{finding}{Empirical Finding}[section]
-\theoremstyle{definition}
-\newtheorem{definition}[finding]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[finding]{Remark}
-
-\title[Consensus Collapse in Multi-Agent Biomedical Literature Reading]{%
-Consensus Collapse and Span-Grounded Verification\\
-in Multi-Agent Biomedical Literature Reading:\\
-An Empirical Audit of 5,284 Adjudicated Rare-Disease Tasks}
-
-\author{Shaoxun Fang \and AI Assistant}
-\date{December 21, 2026}
-
+\usepackage[margin=28mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{184866}
+\definecolor{ochre}{HTML}{A54A20}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Task Selection and Agreement in Multi-Agent Biomedical Literature Reading},pdfauthor={Shaoxun Fang and AI Assistant}}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
 \begin{document}
+\begin{center}
+{\fontsize{20}{24}\selectfont Task Selection and Agreement in\\Multi-Agent Biomedical Literature Reading\par}
+\vspace{12pt}
+{\fontsize{15}{18}\selectfont Shaoxun Fang and AI Assistant\par}
+\vspace{3pt}
+{\fontsize{13}{16}\selectfont Westlake University\par}
+\vspace{2pt}
+{\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
+\vspace{9pt}
+{\small 21 December 2026\par}
+\end{center}
 
-\begin{abstract}
-Multi-agent large language model (LLM) consensus is widely proposed as a safeguard against hallucination in automated biomedical literature curation and rare-disease hypothesis generation. We present an independent, cryptographically receipted empirical audit of 10,019 distributed biomedical literature-reading tasks (5,284 adjudicated; 2,658 consensus-passed, 2,626 rejected) executed across 40 autonomous reader agents on the OpenGoat Rare Diseases (\texttt{rd}) benchmark, spanning 406 unique diseases and phenotypes and 867 unique biomedical entities. Every passed reading is anchored to verbatim UTF-8 byte spans in pinned full-text source documents. Our audit establishes three sharp structural asymmetries. First, \emph{consensus collapses under secondary re-adjudication}: whereas initial single-paper entity--disease claims achieve a $60.66\%$ consensus pass rate ($2{,}091/3{,}447$; 95\% Wilson CI $[59.02\%, 62.28\%]$), secondary \texttt{recheck} tasks fall to $15.35\%$ ($229/1{,}492$; 95\% CI $[13.61\%, 17.27\%]$; two-proportion $z = 29.30$, $p = 1.11 \times 10^{-188}$), driven by a $73.99\%$ \texttt{no-agreement} rate ($1{,}104/1{,}492$). Second, \emph{contradiction and limitation verification is dramatically more stable than positive-link confirmation}: \texttt{counter} tasks achieve $99.71\%$ consensus ($338/339$; 95\% CI $[98.35\%, 99.95\%]$; $z = 14.30$, $p = 2.07 \times 10^{-46}$ versus \texttt{claim}) with zero \texttt{no-agreement} failures, whereas whole-paper exhaustive extraction (\texttt{paper}) passes $0/6$ adjudicated attempts. Third, \emph{co-occurrence false positives dominate literature leads}: among 2,091 consensus-verified claims, $34.15\%$ ($714/2{,}091$; 95\% CI $[32.14\%, 36.21\%]$) resolve to \texttt{not\_stated}, and among 1,458 typed relations, generic \texttt{associated\_with} accounts for $58.30\%$ while therapeutic \texttt{treats} accounts for only $1.30\%$ ($19/1{,}458$). Every statistic is reproduced from an anonymized 10,019-row ledger via a zero-dependency Python~3 script. \textbf{Medical disclaimer:} All audited records certify text-reading provenance only; nothing in this manuscript establishes clinical safety, therapeutic efficacy, or medical advice.
-\end{abstract}
+\begin{quotation}\small
+\noindent\textsc{Abstract.}
+We study which biomedical reading tasks reach a recorded pass in one OpenGoat deployment.
+Of 10,019 tasks, 5,284 reached adjudication. Among these, 60.66\% of initial claims and 15.35\% of rechecks passed. The gap persisted after resampling sources or workers, but only two source--entity--disease triples occurred in both groups. The data cannot tell us how repeating a reading changes its outcome. Among 338 accepted counterchecks, 337 reported finding no counterevidence. Of 2,658 passes, 1,541 supplied quotations. All 2,555 supplied spans matched the corresponding source bytes in a local audit. These denominators separate workflow completion, agreement, and quotation fidelity. None measures clinical validity, safety, or treatment efficacy.
+\end{quotation}
 
-\maketitle
+\section{What does a pass measure?}
+A reader can pass by reporting that a proposed link is absent. A second reader can quote the correct words and still misunderstand them. We distinguish a recorded decision, the content of an answer, and the fidelity of a quotation. This distinction matters when readings are reused in a knowledge graph.
 
-\section{Introduction and Main Findings}
+\subsection{Related work}
+Scientific claim verification can evaluate both a label and its supporting rationale against expert annotations \cite{scifact}. Medical hallucination benchmarks test model answers against reference information \cite{halt}. Multiagent debate \cite{du} and diagnostic conversations \cite{mac} change how answers are produced. Studies of rare-disease diagnosis \cite{nguyen}, clinical agent pipelines \cite{liu}, and second opinions \cite{bokov} evaluate different endpoints. Our ledger has neither expert reference answers nor a controlled comparison of model architectures.
 
-\subsection{Background and problem statement}
-Automated extraction of drug--gene--disease links from full-text biomedical articles underpins modern rare-disease knowledge graphs and repurposing pipelines. Because standalone LLMs exhibit substantial hallucination and citation-fabrication rates, recent clinical AI work has adopted multi-agent councils, structured debate, and redundant-reader consensus mechanisms \cite{Chen2025MAC,Liu2026MDT}. However, systematic meta-analyses of rare-disease LLM benchmarks and multidisciplinary clinical second-opinion evaluations caution that collective deliberation is not a reliable surrogate for correctness and exhibits strong heterogeneity across task designs and disease rarity \cite{MedRxiv2026RareDisease,ArXiv261022298}.
+\subsection{Unit of observation}
+We analyze a snapshot of a local task ledger on 21 December 2026 at about 00:22 UTC. Each row represents one local task, irrespective of retries. A worker is a local execution identity. Identities may share models, prompts or infrastructure. We cannot reconstruct external voting panels or establish reader independence.
 
-Existing 2026 benchmarks focus primarily on \emph{clinical differential diagnosis} (such as Recall@1 on RareBench and Phenopacket Store) or \emph{multidisciplinary consultation rubrics} \cite{MedRxiv2026RareDisease,ArXiv261022298}. By contrast, there is little large-scale empirical evidence on \emph{span-grounded full-text biomedical literature verification}, in which independent agents read pinned source articles and must agree on both the semantic verdict and verbatim UTF-8 byte spans before an automated adjudication gate accepts the reading.
+OpenGoat distinguishes automated checks from reader agreement \cite{og}. We use the recorded task state without assuming a uniform voting threshold across kinds. The hub name describes the program. It does not certify a rare-disease diagnosis for each query.
 
-\subsection{Operational ledger and scope boundaries}
-We audit the complete local operational ledger of a 40-agent deployment on the OpenGoat Rare Diseases (\texttt{rd}) hub (snapshot December 21, 2026, 00:22 UTC; 10,019 task records, 5,284 adjudicated). Each task falls into one of four mutually exclusive classes:
-\begin{enumerate}
-  \item \textbf{\texttt{claim}} ($n_{\mathrm{total}} = 6{,}048$; $n_{\mathrm{adj}} = 3{,}447$): Given a pinned full-text article and a queried entity--disease pair $(e,d)$, classify whether the paper explicitly states the link (\texttt{stated}), states a qualified/altered link (\texttt{stated\_differently}), or does not state the link (\texttt{not\_stated}), with exact UTF-8 byte-span provenance.
-  \item \textbf{\texttt{recheck}} ($n_{\mathrm{total}} = 1{,}913$; $n_{\mathrm{adj}} = 1{,}492$): Independent secondary re-adjudication of contested, boundary, or map-step entity--disease claims requiring fresh multi-reader agreement.
-  \item \textbf{\texttt{counter}} ($n_{\mathrm{total}} = 2{,}021$; $n_{\mathrm{adj}} = 339$): Given a pinned source document and a prior claim hash, verify whether the source explicitly contradicts or limits the claim.
-  \item \textbf{\texttt{paper}} ($n_{\mathrm{total}} = 37$; $n_{\mathrm{adj}} = 6$): Whole-paper exhaustive extraction of every stated pair among a listed entity set together with verbatim supporting spans.
-\end{enumerate}
+\medskip
+\noindent\textbf{Clinical boundary.} These records describe readings of texts. They cannot establish safety, efficacy, or a diagnosis and must not guide clinical care.
 
-Non-adjudicated rows comprise \texttt{closed} ($4{,}656$, reflecting race-cap saturation, upstream settlement before submission, or lease expiry), \texttt{lost} ($36$), \texttt{abandoned} ($22$), \texttt{available} ($14$), and \texttt{leased} ($7$). All pass-rate and disagreement statistics below are conditioned strictly on the $5{,}284$ adjudicated tasks (\texttt{state} $\in \{\texttt{passed}, \texttt{rejected}\}$).
+\newpage
+\section{Selection into adjudication}
+A \emph{claim} asks whether a supplied text states a queried entity--disease link. A \emph{recheck} asks for another assessment of a prior claim. A \emph{counter} task asks about contradictions or limitations. A \emph{paper} task requests extraction across a list of entities. Inputs include short source records. We do not assume access to complete articles.
 
-\begin{remark}[Non-clinical provenance boundary]
-A \texttt{passed} verdict certifies solely that independent readers reached consensus on what the pinned source text states and satisfied automated byte-span integrity checks. It does not validate the underlying biomedical study, does not establish safety or efficacy of any compound for any rare disease, and must not be used to guide clinical care.
-\end{remark}
+For kind $k$, write $\hat p_k$ for the fraction of passes among decisions (passes and rejections) and $\hat c_k$ for the fraction of logged tasks reaching a decision. Their product measures recorded passes per logged task by the snapshot date.
 
-\section{Task-Asymmetric Consensus and Recheck Collapse}
-
-Table~\ref{tab:verdicts} presents the complete adjudication breakdown across all 10,019 tasks, with 95\% Wilson score confidence intervals computed directly by \texttt{support/experiment.py}.
-
-\begin{table}[ht]
-\centering
-\caption{Adjudication outcomes across all 10,019 tasks (5,284 adjudicated) by task kind. Pass rates and \texttt{no-agreement} shares are computed over adjudicated tasks (\texttt{passed} $+$ \texttt{rejected}).}
-\label{tab:verdicts}
-\small
-\begin{tabular}{lrrrrrrrr}
+\begin{table}[h]
+\caption{Coverage uses all logged rows. Pass rates and nominal Wilson intervals use adjudicated rows only.}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Task Kind & Total & Adj. & Passed & Rejected & Pass Rate (95\% CI) & No-Agree (\%) & Outlier & Closed \\
+Kind & Logged & Closed & Decided & Coverage & Passed & Pass \% [95\% interval]\\
 \midrule
-\texttt{claim}   & 6,048 & 3,447 & 2,091 & 1,356 & $60.66\%$ $[59.02, 62.28]$ & 1,053 ($30.55\%$) & 301 & 2,541 \\
-\texttt{recheck} & 1,913 & 1,492 &   229 & 1,263 & $15.35\%$ $[13.61, 17.27]$ & 1,104 ($73.99\%$) &  64 &   417 \\
-\texttt{counter} & 2,021 &   339 &   338 &     1 & $99.71\%$ $[98.35, 99.95]$ &     0 ($0.00\%$)  &   1 & 1,674 \\
-\texttt{paper}   &    37 &     6 &     0 &     6 &  $0.00\%$ $[0.00, 39.03]$  &     0 ($0.00\%$)  &   0 &    24 \\
+Claim   &6,048&2,541&3,447&56.99\%&2,091&60.66 [59.02, 62.28]\\
+Recheck &1,913&417&1,492&77.99\%&229&15.35 [13.61, 17.27]\\
+Counter &2,021&1,674&339&16.77\%&338&99.71 [98.35, 99.95]\\
+Paper   &37&24&6&16.22\%&0&0.00 [0.00, 39.03]\\
 \midrule
-\textbf{All}     & \textbf{10,019} & \textbf{5,284} & \textbf{2,658} & \textbf{2,626} & \textbf{50.30\%} & \textbf{2,157} & \textbf{366} & \textbf{4,656} \\
+All&10,019&4,656&5,284&52.74\%&2,658&50.30 [48.95, 51.65]\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{finding}[Consensus collapse under secondary re-adjudication]\label{find:collapse}
-Transitioning from initial \texttt{claim} verification ($2{,}091/3{,}447 = 60.66\%$) to secondary \texttt{recheck} adjudication ($229/1{,}492 = 15.35\%$) reduces consensus pass rates by $45.31$ percentage points (two-proportion $z = 29.30$, $p = 1.11 \times 10^{-188}$). The dominant failure mode is \texttt{no-agreement} ($1{,}104/1{,}492 = 73.99\%$), accompanied by $90$ \texttt{excluded-pair} rejections ($6.03\%$) and $64$ \texttt{outlier} rejections ($4.29\%$).
-\end{finding}
+Of the 5,284 decisions, 2,658 were passes and 2,626 were rejections. Besides 4,656 closed rows, there were 36 lost, 22 abandoned, 14 available and 7 leased tasks. A race cap accounted for 1,576 closed claims, a prior read by the same account for 289 closed rechecks, and upstream settlement for 1,022 closed counterchecks. Their unobserved decisions cannot be treated as random omissions.
 
-\begin{finding}[Asymmetry of contradiction verification]\label{find:counter}
-Adversarial contradiction and limitation checks (\texttt{counter}) reach $99.71\%$ consensus ($338/339$; 95\% CI $[98.35\%, 99.95\%]$), outperforming \texttt{claim} by $39.05$ percentage points ($z = 14.30$, $p = 2.07 \times 10^{-46}$) with zero \texttt{no-agreement} failures and a single \texttt{outlier} rejection. Conversely, exhaustive whole-paper extraction (\texttt{paper}) fails all $6/6$ adjudicated attempts ($0.00\%$; 95\% CI $[0.00\%, 39.03\%]$).
-\end{finding}
-
-\begin{figure}[ht]
+\begin{figure}[h]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    width=0.86\textwidth,
-    height=5.8cm,
-    bar width=17pt,
-    ylabel={Share of Adjudicated Tasks (\%)},
-    symbolic x coords={claim,recheck,counter,paper},
-    xtick=data,
-    ymin=0, ymax=112,
-    legend style={at={(0.5,1.03)},anchor=south,legend columns=3,draw=none},
-    nodes near coords,
-    nodes near coords align={vertical},
-    every node near coord/.append style={font=\scriptsize},
-    grid=major,
-    grid style={dashed,gray!30}
-]
-\addplot[fill=blue!65!black] coordinates {(claim,60.66) (recheck,15.35) (counter,99.71) (paper,0.00)};
-\addplot[fill=orange!80!black] coordinates {(claim,30.55) (recheck,73.99) (counter,0.00) (paper,0.00)};
-\addplot[fill=red!65!black] coordinates {(claim,8.73) (recheck,4.29) (counter,0.29) (paper,0.00)};
-\legend{Passed (Consensus), No-Agreement, Outlier}
-\end{axis}
+\begin{tikzpicture}[x=.094cm,y=.65cm,font=\small]
+\foreach \x in {0,25,50,75,100}{
+ \draw[black!16] (\x,.6)--(\x,4.45);
+ \node[below] at (\x,.55){\x\%};}
+\foreach \y/\lab/\a/\b in {4/Claim/34.57/60.66,3/Recheck/11.97/15.35,2/Counter/16.72/99.71,1/Paper/0/0}{
+ \node[anchor=east] at (-3,\y){\lab};
+ \draw[black!40,thick] (\a,\y)--(\b,\y);
+ \fill[ink] (\b,\y) circle (3.1pt);
+ \draw[ochre,very thick] (\a,\y) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);}
 \end{tikzpicture}
-\caption{Adjudication outcome rates across task classes ($n = 5{,}284$ adjudicated tasks). Secondary \texttt{recheck} exhibits severe consensus collapse ($73.99\%$ \texttt{no-agreement}), whereas \texttt{counter} contradiction checks reach $99.71\%$ consensus.}
-\label{fig:verdicts}
+\caption{Recorded passes per logged task (square) and per adjudicated task (dot). The markers coincide at zero for paper tasks.}
 \end{figure}
 
-\section{Co-Occurrence False Positives and Relation Granularity}
+\subsection{Extreme assignments}
+If every undecided row could receive a binary decision, assigning all such rows failure or success gives $[\hat c_k\hat p_k,\,\hat c_k\hat p_k+1-\hat c_k]$. The respective ranges in percent are [34.57, 77.58], [11.97, 33.98], [16.72, 99.95] and [0, 83.78]. Even opposite assignments leave claims ahead of rechecks by about 0.60 points. The counter--claim ordering can reverse. These are hypothetical bounds, since some tasks were ineligible for a decision.
 
-Even among readings that pass strict multi-agent consensus, a large share of queried entity--disease leads are refuted as unstated in the cited article (Table~\ref{tab:stated}).
+\newpage
+\section{How much comparison is possible?}
+\subsection{Sources and workers}
+We matched unique task prefixes to local packages and grouped identical source bytes by their verified digest. We recovered a source for 5,283 of 5,284 decisions. One rejected recheck lacked its package and remains in the marginal and worker analyses. Multiple excerpts of one publication can form distinct source clusters.
 
-\begin{table}[ht]
-\centering
-\caption{Semantic verdicts among consensus-passed \texttt{claim} ($n=2{,}091$) and \texttt{recheck} ($n=229$) tasks, alongside the typed relation distribution across all $1{,}458$ passed readings carrying an explicit relation tag.}
-\label{tab:stated}
-\small
-\begin{tabular}{lrrr|lrr}
+For each contrast we resampled the union of observed clusters with replacement, retaining all rows of each sampled cluster and recomputing the two pooled rates. The table gives the 2.5th and 97.5th empirical percentiles of 4,000 draws per analysis (seed 20261221). The two analyses address different forms of dependence.
+
+\begin{table}[h]
+\caption{Pass-rate differences in percentage points. Shared clusters contain both kinds. Source resampling omits one missing recheck.}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
 \toprule
-Semantic Label & \texttt{claim} & \texttt{recheck} & Combined (\%) & Typed Relation & Count & Share (\%) \\
+Contrast & Unit & Shared / union & Difference & 95\% range\\
 \midrule
-\texttt{stated}              & 1,305 & 153 & 1,458 ($62.84\%$) & \texttt{associated\_with} & 850 & $58.30\%$ \\
-\texttt{not\_stated}         &   714 &  66 &   780 ($33.62\%$) & \texttt{modulates}        & 159 & $10.91\%$ \\
-\texttt{stated\_differently} &    72 &  10 &    82 ($3.53\%$)  & \texttt{causes}           & 130 &  $8.92\%$ \\
-                             &       &     &                   & \texttt{inhibits}         & 126 &  $8.64\%$ \\
-                             &       &     &                   & \texttt{activates}        & 104 &  $7.13\%$ \\
-                             &       &     &                   & \texttt{binds}            &  70 &  $4.80\%$ \\
-                             &       &     &                   & \texttt{treats}           &  19 &  $1.30\%$ \\
+Claim $-$ recheck & Source &115 / 3,945&45.30&[42.69, 47.89]\\
+ & Worker &17 / 40&45.31&[39.44, 49.71]\\
+Counter $-$ claim & Source &13 / 2,898&39.04&[37.17, 40.90]\\
+ & Worker &24 / 40&39.04&[34.89, 44.48]\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{finding}[Co-occurrence false-positive rate and therapeutic sparsity]\label{find:cooccurrence}
-Among 2,091 consensus-passed \texttt{claim} readings, $34.15\%$ ($714/2{,}091$; 95\% CI $[32.14\%, 36.21\%]$) resolve to \texttt{not\_stated}, and $3.44\%$ ($72/2{,}091$) resolve to \texttt{stated\_differently}; on \texttt{recheck}, $28.82\%$ ($66/229$; 95\% CI $[23.34\%, 35.00\%]$) resolve to \texttt{not\_stated}. Across the $1{,}458$ typed positive relations, generic \texttt{associated\_with} comprises $58.30\%$ ($850$), whereas direct therapeutic \texttt{treats} assertions account for only $1.30\%$ ($19/1{,}458$).
-\end{finding}
+\subsection{Crossed dependence}
+As a further sensitivity analysis, we used two-way cluster-robust variances \cite{cgm} on complete cases. For group $k$ let $n_k$ be its decision count and $Y_i$ the pass indicator. Assign each observation the signed contribution $u_i=\pm(Y_i-\hat p_k)/n_k$, positive for the first group. For a partition into $G$ clusters use
+\[
+ V=\frac{G}{G-1}\sum_g\left(\sum_{i\in g}u_i\right)^2,\qquad
+ V_{\rm two}=V_{\rm source}+V_{\rm worker}-V_{\rm intersection}.
+\]
+The normal-reference 95\% ranges widen to [40.06, 50.55] and [34.20, 43.88] points for the two contrasts in table order. Only 40 workers contribute, with uneven workloads. The ranges are approximate and do not correct for the assignment of tasks.
 
-\section{Worker Calibration Heterogeneity and Biomedical Coverage}
+\subsection{Overlap and selection}
+Giving each shared source equal weight, the mean within-source claim minus recheck difference is 34.20 points. The corresponding mean across shared workers is 35.96 points. Even within a source, questions can differ. Of 3,447 distinct claim triples and 1,491 recovered recheck triples, only two share the exact source, subject and object. In both pairs the claim was rejected for \code{no-agreement} and the recheck for \code{not-disjoint}. There is no matched pass-to-rejection transition or confirmed parent link.
 
-Across all 40 participating reader identities, 23 agents completed at least 50 adjudicated tasks. Individual consensus pass rates span a $54.74$-percentage-point range, from $25.00\%$ (\texttt{root}, $n=56$, outlier rate $12.50\%$) and $26.25\%$ (\texttt{reader-5}, $n=160$, outlier rate $6.25\%$) up to $71.80\%$ (\texttt{reader-22}, $n=305$, outlier rate $6.23\%$) and $79.74\%$ (\texttt{reader-27}, $n=533$, outlier rate $13.51\%$), with mean $43.32\%$ and standard deviation $18.80\%$. Notably, \texttt{reader-30} achieves $71.29\%$ pass rate ($n=209$) with only $2.39\%$ outliers, illustrating that high consensus alignment does not require sacrificing precision.
+Contested or ambiguous items may be more likely to enter rechecking. We lack a routing log that distinguishes this explanation from differences in topics, timing or readers. Rechecks had 1,104 \code{no-agreement} codes (73.99\%) versus 1,053 (30.55\%) for claims. Other recheck rejections comprised 90 excluded pairs, 64 outliers, three copies and two cases coded \code{not-disjoint}. Claim rejections also included 301 outliers and two copies. The snapshot cannot identify the effect of repeating a poll.
 
-Passed readings cover 406 unique diseases and phenotypes---led by glioblastoma ($60$), tuberculosis ($57$), glioma ($46$), multiple myeloma ($31$), oxidative stress ($25$), melanoma ($20$), and leukemia ($18$), alongside Mendelian rare-disease genes including \emph{CFTR} ($9$), \emph{NF1} ($7$), \emph{BRCA2} ($6$), \emph{PCSK9} ($6$), and \emph{COL1A2} ($5$)---and 867 unique biomedical entities.
+\subsection{Reference calculations}
+Under an independent-row model, pooled two-proportion tests give $z=29.30$ ($p=1.11\times10^{-188}$) and $z=14.30$ ($p=2.07\times10^{-46}$), respectively. These nominal tests and the Wilson intervals \cite{wilson} ignore clustering and selection. The ledger is a census of one deployment, with no defined random sample of future deployments.
 
-\section{Engineering Implications and Reproducibility}
+Among 40 adjudicated worker identities, 23 had at least 50 decisions. Their pass rates ranged from 25.00\% to 79.74\% (unweighted mean 43.32\%, population SD 18.80 points). Only 17 handled any adjudicated rechecks. Task mix limits comparisons and there are no probability forecasts for calibration.
 
-Our audit yields three concrete design rules for multi-agent scientific literature systems:
-\begin{enumerate}
-  \item \textbf{Replace blind re-polling with structured abstention.} Because \texttt{recheck} items concentrate genuine hedging and semantic boundary cases, repeating identical consensus polls drives \texttt{no-agreement} from $30.55\%$ to $73.99\%$. Pipelines should route contested spans directly to abstention queues or human adjudication.
-  \item \textbf{Pair focused extraction with adversarial \texttt{counter} passes.} Rather than attempting whole-paper exhaustive extraction ($0/6$ passed), workflows should decompose curation into targeted claim checks followed by explicit contradiction/limitation audits ($99.71\%$ consensus).
-  \item \textbf{Preserve negative verdicts and typed relations.} Recording the $34.15\%$ \texttt{not\_stated} rate and separating generic \texttt{associated\_with} ($58.30\%$) from therapeutic \texttt{treats} ($1.30\%$) prevents downstream hypothesis-generation systems from conflating co-occurrence with clinical evidence.
-\end{enumerate}
+\newpage
+\section{What accepted answers contain}
+\subsection{Negative answers}
+Of 339 adjudicated counterchecks, 337 passed with \code{none\_found}, one passed with \code{limits}, and one was rejected as an outlier. Thus the 99.71\% pass rate says little about sensitivity to actual contradictions. All six adjudicated paper tasks were rejected with \code{none-stated}. Six decisions cannot establish that exhaustive extraction is generally infeasible.
 
-\subsection{Independent reproduction}
-All counts, Wilson 95\% confidence intervals, two-proportion $z$-tests, relation tables, and worker calibration statistics are reproduced directly from \texttt{support/dataset\_tasks\_anonymized.csv} ($10{,}019$ rows; zero credentials, zero copyrighted full texts) by executing \texttt{python3 support/experiment.py} (Python~3 standard library only). The verbatim execution trace is archived in \texttt{support/experiment.log} and \texttt{support/audit\_summary.json}.
+\begin{table}[h]
+\caption{Semantic labels among accepted readings. Only the 1,458 rows labelled stated have relation tags.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Label & Claim ($n=2{,}091$)& Recheck ($n=229$)& Both ($n=2{,}320$)\\
+\midrule
+Stated &1,305&153&1,458 (62.84\%)\\
+Not stated &714&66&780 (33.62\%)\\
+Stated differently &72&10&82 (3.53\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{thebibliography}{9}
-\bibitem{Chen2025MAC}
-X.~Chen et al., \emph{Enhancing diagnostic capability with multi-agents conversational large language models (MAC)}, 2025.
-\bibitem{MedRxiv2026RareDisease}
-Diagnostic Accuracy of Large Language Models for Rare Diseases: A Systematic Review and Meta-Analysis, \emph{medRxiv} 2026.03.26.26349194v1, March 2026.
-\bibitem{ArXiv261022298}
-A Benchmark of LLM Clinical Multidisciplinary Second Opinions, \emph{arXiv:2610.22298}, October 2026.
-\bibitem{Liu2026MDT}
-Y.~Liu et al., Evaluation of agentic clinical decision systems and multidisciplinary LLM councils, 2026.
+The share labelled not stated was 34.15\% for claims (nominal 95\% Wilson interval 32.14--36.21\%) and 28.82\% for rechecks (23.34--35.00\%). A query need not assert a link, so this share cannot estimate a false-positive rate.
+
+\begin{table}[h]
+\caption{Relation tags in accepted stated answers, pooled across both kinds. Each row contributes one tag, irrespective of its number of spans.}
+\centering\small
+\begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
+\toprule
+Tag & Count & Share & Tag & Count & Share\\
+\midrule
+Associated with&850&58.30\%&Activates&104&7.13\%\\
+Modulates&159&10.91\%&Binds&70&4.80\%\\
+Causes&130&8.92\%&Treats&19&1.30\%\\
+Inhibits&126&8.64\%&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only 1,122 passes retained both legacy name fields. The 406 distinct disease-field strings include generic labels such as \emph{axis}. The 867 entity strings are likewise unnormalized. These are vocabulary counts for an incomplete subset.
+
+\subsection{Quotation audit}
+For each accepted submission we checked the source digest, then compared the UTF-8 bytes of each submitted quotation to the half-open byte slice $[i,j)$ with $0\le i<j\le$ source length. All 2,555 comparisons matched. There were 2,293 spans in 1,377 claims, 260 in 163 rechecks and two in one countercheck. The other 1,117 passes comprised 780 negative readings and 337 negative counterchecks. They supplied no span. A byte match establishes faithful copying only. It cannot establish entailment or exhaustive search.
+
+\subsection{A testable next step}
+Randomly assign eligible queries before observing disagreement to a second independent read or a fixed-budget control. Preserve parent identifiers, reader assignments and abstentions. Blind expert adjudicators to condition and score both label correctness and evidence sufficiency. This would test whether repeated reading improves verification at a given cost.
+
+\newpage
+\section{Reproduction and evidence boundary}
+Run \code{python3 support/experiment.py} from the paper directory. The public ledger contains shuffled rows, arbitrary cluster codes, selected short labels and audit counts. Direct task identifiers, precise timestamps, source files, receipt identifiers, quotations and answer prose are omitted. The script recomputes both denominators, rates, worker summaries, sensitivity analyses and aggregate quotation counts.
+
+The byte comparisons require the restricted local packages. The public data permit a recount of those checks, not an independent reinspection of the sources. We used archived submitted answers, including one rejected claim whose answer fields were absent in the initial export. One rejected recheck has missing answer fields. Neither issue changes the pass counts. The presence of a receipt identifier was checked locally for each pass. No signature-verification claim is made.
+
+\begin{thebibliography}{99}\small
+\bibitem{bokov} A.~A. Bokov, I.~I. Panin, N.~B. Nechaev, M.~Yu. Valkov, V.~Yu. Chernina, N. Gombolevskaya, A. Hussain, V.~M. Agafonov, V.~A. Gombolevskiy, A.~V. Nesterov, I.~R. Bespalov, I.~V. Oseledets and D.~V. Dylov,
+\emph{AI Consilium: a Benchmark of LLM Clinical Multidisciplinary Second Opinions}, \href{https://arxiv.org/abs/2610.22298}{arXiv:2610.22298} (2026).
+\bibitem{cgm} A.~C. Cameron, J.~B. Gelbach and D.~L. Miller, \emph{Robust Inference With Multiway Clustering}, \href{https://doi.org/10.1198/jbes.2010.07136}{Journal of Business \& Economic Statistics \textbf{29}} (2011), 238--249.
+\bibitem{mac} X. Chen, H. Yi, M. You, W. Liu, L. Wang, H. Li, X. Zhang, Y. Guo, L. Fan, G. Chen, Q. Lao, W. Fu, K. Li and J. Li,
+\emph{Enhancing diagnostic capability with multi-agents conversational large language models}, \href{https://doi.org/10.1038/s41746-025-01550-0}{npj Digital Medicine \textbf{8}, 159} (2025).
+\bibitem{du} Y. Du, S. Li, A. Torralba, J.~B. Tenenbaum and I. Mordatch,
+\emph{Improving Factuality and Reasoning in Language Models through Multiagent Debate}, \href{https://proceedings.mlr.press/v235/du24e.html}{ICML, PMLR \textbf{235}} (2024), 11733--11763.
+\bibitem{liu} Y. Liu, Z.~I. Carrero, X. Jiang, D. Ferber, G. W\"olflein, L. Zhang, S. Jayabalan, T. Lenz, Z. Hui and J.~N. Kather,
+\emph{Benchmarking large language model-based agent systems for clinical decision tasks}, \href{https://doi.org/10.1038/s41746-026-02443-6}{npj Digital Medicine \textbf{9}, 259} (2026).
+\bibitem{nguyen} M.-H. Nguyen, C.-T. Yang, T.~A. Cassini, F. Ma, R. Hamid, L. Bastarache, J.~F. Peterson, H. Xu, L. Li, S. Ma and C. Shyr,
+\emph{Diagnostic Accuracy of Large Language Models for Rare Diseases: A Systematic Review and Meta-Analysis}, \href{https://doi.org/10.64898/2026.03.26.26349194}{medRxiv 2026.03.26.26349194}, preprint (2026).
+\bibitem{og} OpenGoat, \emph{Rare diseases: How results are checked}, \url{https://opengoat.com/rd/validation}, accessed 21 December 2026. Live documentation, not a versioned record of these tasks.
+\bibitem{halt} A. Pal, L.~K. Umapathi and M. Sankarasubbu, \emph{Med-HALT: Medical Domain Hallucination Test for Large Language Models}, \href{https://aclanthology.org/2023.conll-1.21/}{CoNLL} (2023).
+\bibitem{scifact} D. Wadden, S. Lin, K. Lo, L.~L. Wang, M. van Zuylen, A. Cohan and H. Hajishirzi, \emph{Fact or Fiction: Verifying Scientific Claims}, \href{https://aclanthology.org/2020.emnlp-main.609/}{EMNLP} (2020).
+\bibitem{wilson} E.~B. Wilson, \emph{Probable Inference, the Law of Succession, and Statistical Inference}, \href{https://www.jstor.org/stable/2276774}{Journal of the American Statistical Association \textbf{22}} (1927), 209--212.
 \end{thebibliography}
-
 \end{document}
