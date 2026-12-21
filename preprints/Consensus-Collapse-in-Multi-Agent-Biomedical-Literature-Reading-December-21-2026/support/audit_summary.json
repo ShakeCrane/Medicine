@@ -1,0 +1,301 @@
+{
+  "total_tasks": 10019,
+  "adjudicated_tasks": 5284,
+  "passed_tasks": 2658,
+  "rejected_tasks": 2626,
+  "by_kind": {
+    "claim": {
+      "total": 6048,
+      "adjudicated": 3447,
+      "passed": 2091,
+      "rejected": 1356,
+      "pass_rate": 60.66,
+      "ci95_low": 59.02,
+      "ci95_high": 62.28,
+      "no_agreement": 1053,
+      "no_agreement_rate": 30.55,
+      "outlier": 301,
+      "excluded_pair": 0,
+      "closed": 2541,
+      "other": 60
+    },
+    "recheck": {
+      "total": 1913,
+      "adjudicated": 1492,
+      "passed": 229,
+      "rejected": 1263,
+      "pass_rate": 15.35,
+      "ci95_low": 13.61,
+      "ci95_high": 17.27,
+      "no_agreement": 1104,
+      "no_agreement_rate": 73.99,
+      "outlier": 64,
+      "excluded_pair": 90,
+      "closed": 417,
+      "other": 4
+    },
+    "counter": {
+      "total": 2021,
+      "adjudicated": 339,
+      "passed": 338,
+      "rejected": 1,
+      "pass_rate": 99.71,
+      "ci95_low": 98.35,
+      "ci95_high": 99.95,
+      "no_agreement": 0,
+      "no_agreement_rate": 0.0,
+      "outlier": 1,
+      "excluded_pair": 0,
+      "closed": 1674,
+      "other": 8
+    },
+    "paper": {
+      "total": 37,
+      "adjudicated": 6,
+      "passed": 0,
+      "rejected": 6,
+      "pass_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 39.03,
+      "no_agreement": 0,
+      "no_agreement_rate": 0.0,
+      "outlier": 0,
+      "excluded_pair": 0,
+      "closed": 24,
+      "other": 7
+    }
+  },
+  "tests": {
+    "claim_vs_recheck_z": 29.2978,
+    "claim_vs_recheck_p": 1.1065782093425057e-188,
+    "counter_vs_claim_z": 14.304,
+    "counter_vs_claim_p": 2.066706804899779e-46
+  },
+  "stated_passed": {
+    "claim": {
+      "stated": {
+        "count": 1305,
+        "pct": 62.41
+      },
+      "not_stated": {
+        "count": 714,
+        "pct": 34.15
+      },
+      "stated_differently": {
+        "count": 72,
+        "pct": 3.44
+      }
+    },
+    "recheck": {
+      "stated": {
+        "count": 153,
+        "pct": 66.81
+      },
+      "not_stated": {
+        "count": 66,
+        "pct": 28.82
+      },
+      "stated_differently": {
+        "count": 10,
+        "pct": 4.37
+      }
+    }
+  },
+  "relations_passed": {
+    "associated_with": 850,
+    "modulates": 159,
+    "causes": 130,
+    "inhibits": 126,
+    "activates": 104,
+    "binds": 70,
+    "treats": 19
+  },
+  "unique_diseases_passed": 406,
+  "unique_entities_passed": 867,
+  "active_workers_ge50": [
+    {
+      "worker": "reader-27",
+      "adjudicated": 533,
+      "passed": 425,
+      "pass_rate": 79.74,
+      "no_agree_rate": 6.75,
+      "outlier_rate": 13.51
+    },
+    {
+      "worker": "reader-22",
+      "adjudicated": 305,
+      "passed": 219,
+      "pass_rate": 71.8,
+      "no_agree_rate": 21.97,
+      "outlier_rate": 6.23
+    },
+    {
+      "worker": "reader-15",
+      "adjudicated": 244,
+      "passed": 175,
+      "pass_rate": 71.72,
+      "no_agree_rate": 20.49,
+      "outlier_rate": 7.79
+    },
+    {
+      "worker": "reader-30",
+      "adjudicated": 209,
+      "passed": 149,
+      "pass_rate": 71.29,
+      "no_agree_rate": 26.32,
+      "outlier_rate": 2.39
+    },
+    {
+      "worker": "reader-29",
+      "adjudicated": 256,
+      "passed": 176,
+      "pass_rate": 68.75,
+      "no_agree_rate": 24.61,
+      "outlier_rate": 6.64
+    },
+    {
+      "worker": "reader-28",
+      "adjudicated": 252,
+      "passed": 164,
+      "pass_rate": 65.08,
+      "no_agree_rate": 27.38,
+      "outlier_rate": 7.54
+    },
+    {
+      "worker": "reader-31",
+      "adjudicated": 316,
+      "passed": 202,
+      "pass_rate": 63.92,
+      "no_agree_rate": 31.33,
+      "outlier_rate": 4.75
+    },
+    {
+      "worker": "reader-23",
+      "adjudicated": 452,
+      "passed": 241,
+      "pass_rate": 53.32,
+      "no_agree_rate": 35.62,
+      "outlier_rate": 8.19
+    },
+    {
+      "worker": "reader-24",
+      "adjudicated": 111,
+      "passed": 40,
+      "pass_rate": 36.04,
+      "no_agree_rate": 52.25,
+      "outlier_rate": 7.21
+    },
+    {
+      "worker": "reader-33",
+      "adjudicated": 203,
+      "passed": 68,
+      "pass_rate": 33.5,
+      "no_agree_rate": 54.19,
+      "outlier_rate": 8.37
+    },
+    {
+      "worker": "reader-16",
+      "adjudicated": 159,
+      "passed": 51,
+      "pass_rate": 32.08,
+      "no_agree_rate": 51.57,
+      "outlier_rate": 6.29
+    },
+    {
+      "worker": "reader-26",
+      "adjudicated": 128,
+      "passed": 41,
+      "pass_rate": 32.03,
+      "no_agree_rate": 52.34,
+      "outlier_rate": 7.03
+    },
+    {
+      "worker": "reader-19",
+      "adjudicated": 144,
+      "passed": 45,
+      "pass_rate": 31.25,
+      "no_agree_rate": 54.17,
+      "outlier_rate": 6.25
+    },
+    {
+      "worker": "reader-4",
+      "adjudicated": 196,
+      "passed": 61,
+      "pass_rate": 31.12,
+      "no_agree_rate": 63.27,
+      "outlier_rate": 5.61
+    },
+    {
+      "worker": "reader-2",
+      "adjudicated": 194,
+      "passed": 60,
+      "pass_rate": 30.93,
+      "no_agree_rate": 63.92,
+      "outlier_rate": 4.64
+    },
+    {
+      "worker": "reader-25",
+      "adjudicated": 136,
+      "passed": 42,
+      "pass_rate": 30.88,
+      "no_agree_rate": 52.21,
+      "outlier_rate": 7.35
+    },
+    {
+      "worker": "reader-3",
+      "adjudicated": 193,
+      "passed": 58,
+      "pass_rate": 30.05,
+      "no_agree_rate": 65.28,
+      "outlier_rate": 4.15
+    },
+    {
+      "worker": "reader-1",
+      "adjudicated": 248,
+      "passed": 72,
+      "pass_rate": 29.03,
+      "no_agree_rate": 59.68,
+      "outlier_rate": 5.65
+    },
+    {
+      "worker": "reader-6",
+      "adjudicated": 186,
+      "passed": 52,
+      "pass_rate": 27.96,
+      "no_agree_rate": 66.67,
+      "outlier_rate": 5.38
+    },
+    {
+      "worker": "reader-8",
+      "adjudicated": 153,
+      "passed": 42,
+      "pass_rate": 27.45,
+      "no_agree_rate": 66.01,
+      "outlier_rate": 5.88
+    },
+    {
+      "worker": "reader-7",
+      "adjudicated": 165,
+      "passed": 45,
+      "pass_rate": 27.27,
+      "no_agree_rate": 70.3,
+      "outlier_rate": 1.82
+    },
+    {
+      "worker": "reader-5",
+      "adjudicated": 160,
+      "passed": 42,
+      "pass_rate": 26.25,
+      "no_agree_rate": 66.88,
+      "outlier_rate": 6.25
+    },
+    {
+      "worker": "root",
+      "adjudicated": 56,
+      "passed": 14,
+      "pass_rate": 25.0,
+      "no_agree_rate": 51.79,
+      "outlier_rate": 12.5
+    }
+  ]
+}

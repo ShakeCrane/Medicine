@@ -1,0 +1,10 @@
+*.aux
+*.log.build
+*.out
+*.toc
+*.synctex.gz
+
+.lake/
+__pycache__/
+*.olean
+*.ilean

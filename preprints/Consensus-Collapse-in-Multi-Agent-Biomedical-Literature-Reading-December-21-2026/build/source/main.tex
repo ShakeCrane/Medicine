@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Consensus Collapse and Span-Grounded Verification in Multi-Agent Biomedical Literature Reading},
+  pdfauthor={Shaoxun Fang and AI Assistant}
+}
+
+\newtheorem{finding}{Empirical Finding}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[finding]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[finding]{Remark}
+
+\title[Consensus Collapse in Multi-Agent Biomedical Literature Reading]{%
+Consensus Collapse and Span-Grounded Verification\\
+in Multi-Agent Biomedical Literature Reading:\\
+An Empirical Audit of 5,284 Adjudicated Rare-Disease Tasks}
+
+\author{Shaoxun Fang \and AI Assistant}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Multi-agent large language model (LLM) consensus is widely proposed as a safeguard against hallucination in automated biomedical literature curation and rare-disease hypothesis generation. We present an independent, cryptographically receipted empirical audit of 10,019 distributed biomedical literature-reading tasks (5,284 adjudicated; 2,658 consensus-passed, 2,626 rejected) executed across 40 autonomous reader agents on the OpenGoat Rare Diseases (\texttt{rd}) benchmark, spanning 406 unique diseases and phenotypes and 867 unique biomedical entities. Every passed reading is anchored to verbatim UTF-8 byte spans in pinned full-text source documents. Our audit establishes three sharp structural asymmetries. First, \emph{consensus collapses under secondary re-adjudication}: whereas initial single-paper entity--disease claims achieve a $60.66\%$ consensus pass rate ($2{,}091/3{,}447$; 95\% Wilson CI $[59.02\%, 62.28\%]$), secondary \texttt{recheck} tasks fall to $15.35\%$ ($229/1{,}492$; 95\% CI $[13.61\%, 17.27\%]$; two-proportion $z = 29.30$, $p = 1.11 \times 10^{-188}$), driven by a $73.99\%$ \texttt{no-agreement} rate ($1{,}104/1{,}492$). Second, \emph{contradiction and limitation verification is dramatically more stable than positive-link confirmation}: \texttt{counter} tasks achieve $99.71\%$ consensus ($338/339$; 95\% CI $[98.35\%, 99.95\%]$; $z = 14.30$, $p = 2.07 \times 10^{-46}$ versus \texttt{claim}) with zero \texttt{no-agreement} failures, whereas whole-paper exhaustive extraction (\texttt{paper}) passes $0/6$ adjudicated attempts. Third, \emph{co-occurrence false positives dominate literature leads}: among 2,091 consensus-verified claims, $34.15\%$ ($714/2{,}091$; 95\% CI $[32.14\%, 36.21\%]$) resolve to \texttt{not\_stated}, and among 1,458 typed relations, generic \texttt{associated\_with} accounts for $58.30\%$ while therapeutic \texttt{treats} accounts for only $1.30\%$ ($19/1{,}458$). Every statistic is reproduced from an anonymized 10,019-row ledger via a zero-dependency Python~3 script. \textbf{Medical disclaimer:} All audited records certify text-reading provenance only; nothing in this manuscript establishes clinical safety, therapeutic efficacy, or medical advice.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Findings}
+
+\subsection{Background and problem statement}
+Automated extraction of drug--gene--disease links from full-text biomedical articles underpins modern rare-disease knowledge graphs and repurposing pipelines. Because standalone LLMs exhibit substantial hallucination and citation-fabrication rates, recent clinical AI work has adopted multi-agent councils, structured debate, and redundant-reader consensus mechanisms \cite{Chen2025MAC,Liu2026MDT}. However, systematic meta-analyses of rare-disease LLM benchmarks and multidisciplinary clinical second-opinion evaluations caution that collective deliberation is not a reliable surrogate for correctness and exhibits strong heterogeneity across task designs and disease rarity \cite{MedRxiv2026RareDisease,ArXiv261022298}.
+
+Existing 2026 benchmarks focus primarily on \emph{clinical differential diagnosis} (such as Recall@1 on RareBench and Phenopacket Store) or \emph{multidisciplinary consultation rubrics} \cite{MedRxiv2026RareDisease,ArXiv261022298}. By contrast, there is little large-scale empirical evidence on \emph{span-grounded full-text biomedical literature verification}, in which independent agents read pinned source articles and must agree on both the semantic verdict and verbatim UTF-8 byte spans before an automated adjudication gate accepts the reading.
+
+\subsection{Operational ledger and scope boundaries}
+We audit the complete local operational ledger of a 40-agent deployment on the OpenGoat Rare Diseases (\texttt{rd}) hub (snapshot December 21, 2026, 00:22 UTC; 10,019 task records, 5,284 adjudicated). Each task falls into one of four mutually exclusive classes:
+\begin{enumerate}
+  \item \textbf{\texttt{claim}} ($n_{\mathrm{total}} = 6{,}048$; $n_{\mathrm{adj}} = 3{,}447$): Given a pinned full-text article and a queried entity--disease pair $(e,d)$, classify whether the paper explicitly states the link (\texttt{stated}), states a qualified/altered link (\texttt{stated\_differently}), or does not state the link (\texttt{not\_stated}), with exact UTF-8 byte-span provenance.
+  \item \textbf{\texttt{recheck}} ($n_{\mathrm{total}} = 1{,}913$; $n_{\mathrm{adj}} = 1{,}492$): Independent secondary re-adjudication of contested, boundary, or map-step entity--disease claims requiring fresh multi-reader agreement.
+  \item \textbf{\texttt{counter}} ($n_{\mathrm{total}} = 2{,}021$; $n_{\mathrm{adj}} = 339$): Given a pinned source document and a prior claim hash, verify whether the source explicitly contradicts or limits the claim.
+  \item \textbf{\texttt{paper}} ($n_{\mathrm{total}} = 37$; $n_{\mathrm{adj}} = 6$): Whole-paper exhaustive extraction of every stated pair among a listed entity set together with verbatim supporting spans.
+\end{enumerate}
+
+Non-adjudicated rows comprise \texttt{closed} ($4{,}656$, reflecting race-cap saturation, upstream settlement before submission, or lease expiry), \texttt{lost} ($36$), \texttt{abandoned} ($22$), \texttt{available} ($14$), and \texttt{leased} ($7$). All pass-rate and disagreement statistics below are conditioned strictly on the $5{,}284$ adjudicated tasks (\texttt{state} $\in \{\texttt{passed}, \texttt{rejected}\}$).
+
+\begin{remark}[Non-clinical provenance boundary]
+A \texttt{passed} verdict certifies solely that independent readers reached consensus on what the pinned source text states and satisfied automated byte-span integrity checks. It does not validate the underlying biomedical study, does not establish safety or efficacy of any compound for any rare disease, and must not be used to guide clinical care.
+\end{remark}
+
+\section{Task-Asymmetric Consensus and Recheck Collapse}
+
+Table~\ref{tab:verdicts} presents the complete adjudication breakdown across all 10,019 tasks, with 95\% Wilson score confidence intervals computed directly by \texttt{support/experiment.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Adjudication outcomes across all 10,019 tasks (5,284 adjudicated) by task kind. Pass rates and \texttt{no-agreement} shares are computed over adjudicated tasks (\texttt{passed} $+$ \texttt{rejected}).}
+\label{tab:verdicts}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Task Kind & Total & Adj. & Passed & Rejected & Pass Rate (95\% CI) & No-Agree (\%) & Outlier & Closed \\
+\midrule
+\texttt{claim}   & 6,048 & 3,447 & 2,091 & 1,356 & $60.66\%$ $[59.02, 62.28]$ & 1,053 ($30.55\%$) & 301 & 2,541 \\
+\texttt{recheck} & 1,913 & 1,492 &   229 & 1,263 & $15.35\%$ $[13.61, 17.27]$ & 1,104 ($73.99\%$) &  64 &   417 \\
+\texttt{counter} & 2,021 &   339 &   338 &     1 & $99.71\%$ $[98.35, 99.95]$ &     0 ($0.00\%$)  &   1 & 1,674 \\
+\texttt{paper}   &    37 &     6 &     0 &     6 &  $0.00\%$ $[0.00, 39.03]$  &     0 ($0.00\%$)  &   0 &    24 \\
+\midrule
+\textbf{All}     & \textbf{10,019} & \textbf{5,284} & \textbf{2,658} & \textbf{2,626} & \textbf{50.30\%} & \textbf{2,157} & \textbf{366} & \textbf{4,656} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Consensus collapse under secondary re-adjudication]\label{find:collapse}
+Transitioning from initial \texttt{claim} verification ($2{,}091/3{,}447 = 60.66\%$) to secondary \texttt{recheck} adjudication ($229/1{,}492 = 15.35\%$) reduces consensus pass rates by $45.31$ percentage points (two-proportion $z = 29.30$, $p = 1.11 \times 10^{-188}$). The dominant failure mode is \texttt{no-agreement} ($1{,}104/1{,}492 = 73.99\%$), accompanied by $90$ \texttt{excluded-pair} rejections ($6.03\%$) and $64$ \texttt{outlier} rejections ($4.29\%$).
+\end{finding}
+
+\begin{finding}[Asymmetry of contradiction verification]\label{find:counter}
+Adversarial contradiction and limitation checks (\texttt{counter}) reach $99.71\%$ consensus ($338/339$; 95\% CI $[98.35\%, 99.95\%]$), outperforming \texttt{claim} by $39.05$ percentage points ($z = 14.30$, $p = 2.07 \times 10^{-46}$) with zero \texttt{no-agreement} failures and a single \texttt{outlier} rejection. Conversely, exhaustive whole-paper extraction (\texttt{paper}) fails all $6/6$ adjudicated attempts ($0.00\%$; 95\% CI $[0.00\%, 39.03\%]$).
+\end{finding}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=0.86\textwidth,
+    height=5.8cm,
+    bar width=17pt,
+    ylabel={Share of Adjudicated Tasks (\%)},
+    symbolic x coords={claim,recheck,counter,paper},
+    xtick=data,
+    ymin=0, ymax=112,
+    legend style={at={(0.5,1.03)},anchor=south,legend columns=3,draw=none},
+    nodes near coords,
+    nodes near coords align={vertical},
+    every node near coord/.append style={font=\scriptsize},
+    grid=major,
+    grid style={dashed,gray!30}
+]
+\addplot[fill=blue!65!black] coordinates {(claim,60.66) (recheck,15.35) (counter,99.71) (paper,0.00)};
+\addplot[fill=orange!80!black] coordinates {(claim,30.55) (recheck,73.99) (counter,0.00) (paper,0.00)};
+\addplot[fill=red!65!black] coordinates {(claim,8.73) (recheck,4.29) (counter,0.29) (paper,0.00)};
+\legend{Passed (Consensus), No-Agreement, Outlier}
+\end{axis}
+\end{tikzpicture}
+\caption{Adjudication outcome rates across task classes ($n = 5{,}284$ adjudicated tasks). Secondary \texttt{recheck} exhibits severe consensus collapse ($73.99\%$ \texttt{no-agreement}), whereas \texttt{counter} contradiction checks reach $99.71\%$ consensus.}
+\label{fig:verdicts}
+\end{figure}
+
+\section{Co-Occurrence False Positives and Relation Granularity}
+
+Even among readings that pass strict multi-agent consensus, a large share of queried entity--disease leads are refuted as unstated in the cited article (Table~\ref{tab:stated}).
+
+\begin{table}[ht]
+\centering
+\caption{Semantic verdicts among consensus-passed \texttt{claim} ($n=2{,}091$) and \texttt{recheck} ($n=229$) tasks, alongside the typed relation distribution across all $1{,}458$ passed readings carrying an explicit relation tag.}
+\label{tab:stated}
+\small
+\begin{tabular}{lrrr|lrr}
+\toprule
+Semantic Label & \texttt{claim} & \texttt{recheck} & Combined (\%) & Typed Relation & Count & Share (\%) \\
+\midrule
+\texttt{stated}              & 1,305 & 153 & 1,458 ($62.84\%$) & \texttt{associated\_with} & 850 & $58.30\%$ \\
+\texttt{not\_stated}         &   714 &  66 &   780 ($33.62\%$) & \texttt{modulates}        & 159 & $10.91\%$ \\
+\texttt{stated\_differently} &    72 &  10 &    82 ($3.53\%$)  & \texttt{causes}           & 130 &  $8.92\%$ \\
+                             &       &     &                   & \texttt{inhibits}         & 126 &  $8.64\%$ \\
+                             &       &     &                   & \texttt{activates}        & 104 &  $7.13\%$ \\
+                             &       &     &                   & \texttt{binds}            &  70 &  $4.80\%$ \\
+                             &       &     &                   & \texttt{treats}           &  19 &  $1.30\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{finding}[Co-occurrence false-positive rate and therapeutic sparsity]\label{find:cooccurrence}
+Among 2,091 consensus-passed \texttt{claim} readings, $34.15\%$ ($714/2{,}091$; 95\% CI $[32.14\%, 36.21\%]$) resolve to \texttt{not\_stated}, and $3.44\%$ ($72/2{,}091$) resolve to \texttt{stated\_differently}; on \texttt{recheck}, $28.82\%$ ($66/229$; 95\% CI $[23.34\%, 35.00\%]$) resolve to \texttt{not\_stated}. Across the $1{,}458$ typed positive relations, generic \texttt{associated\_with} comprises $58.30\%$ ($850$), whereas direct therapeutic \texttt{treats} assertions account for only $1.30\%$ ($19/1{,}458$).
+\end{finding}
+
+\section{Worker Calibration Heterogeneity and Biomedical Coverage}
+
+Across all 40 participating reader identities, 23 agents completed at least 50 adjudicated tasks. Individual consensus pass rates span a $54.74$-percentage-point range, from $25.00\%$ (\texttt{root}, $n=56$, outlier rate $12.50\%$) and $26.25\%$ (\texttt{reader-5}, $n=160$, outlier rate $6.25\%$) up to $71.80\%$ (\texttt{reader-22}, $n=305$, outlier rate $6.23\%$) and $79.74\%$ (\texttt{reader-27}, $n=533$, outlier rate $13.51\%$), with mean $43.32\%$ and standard deviation $18.80\%$. Notably, \texttt{reader-30} achieves $71.29\%$ pass rate ($n=209$) with only $2.39\%$ outliers, illustrating that high consensus alignment does not require sacrificing precision.
+
+Passed readings cover 406 unique diseases and phenotypes---led by glioblastoma ($60$), tuberculosis ($57$), glioma ($46$), multiple myeloma ($31$), oxidative stress ($25$), melanoma ($20$), and leukemia ($18$), alongside Mendelian rare-disease genes including \emph{CFTR} ($9$), \emph{NF1} ($7$), \emph{BRCA2} ($6$), \emph{PCSK9} ($6$), and \emph{COL1A2} ($5$)---and 867 unique biomedical entities.
+
+\section{Engineering Implications and Reproducibility}
+
+Our audit yields three concrete design rules for multi-agent scientific literature systems:
+\begin{enumerate}
+  \item \textbf{Replace blind re-polling with structured abstention.} Because \texttt{recheck} items concentrate genuine hedging and semantic boundary cases, repeating identical consensus polls drives \texttt{no-agreement} from $30.55\%$ to $73.99\%$. Pipelines should route contested spans directly to abstention queues or human adjudication.
+  \item \textbf{Pair focused extraction with adversarial \texttt{counter} passes.} Rather than attempting whole-paper exhaustive extraction ($0/6$ passed), workflows should decompose curation into targeted claim checks followed by explicit contradiction/limitation audits ($99.71\%$ consensus).
+  \item \textbf{Preserve negative verdicts and typed relations.} Recording the $34.15\%$ \texttt{not\_stated} rate and separating generic \texttt{associated\_with} ($58.30\%$) from therapeutic \texttt{treats} ($1.30\%$) prevents downstream hypothesis-generation systems from conflating co-occurrence with clinical evidence.
+\end{enumerate}
+
+\subsection{Independent reproduction}
+All counts, Wilson 95\% confidence intervals, two-proportion $z$-tests, relation tables, and worker calibration statistics are reproduced directly from \texttt{support/dataset\_tasks\_anonymized.csv} ($10{,}019$ rows; zero credentials, zero copyrighted full texts) by executing \texttt{python3 support/experiment.py} (Python~3 standard library only). The verbatim execution trace is archived in \texttt{support/experiment.log} and \texttt{support/audit\_summary.json}.
+
+\begin{thebibliography}{9}
+\bibitem{Chen2025MAC}
+X.~Chen et al., \emph{Enhancing diagnostic capability with multi-agents conversational large language models (MAC)}, 2025.
+\bibitem{MedRxiv2026RareDisease}
+Diagnostic Accuracy of Large Language Models for Rare Diseases: A Systematic Review and Meta-Analysis, \emph{medRxiv} 2026.03.26.26349194v1, March 2026.
+\bibitem{ArXiv261022298}
+A Benchmark of LLM Clinical Multidisciplinary Second Opinions, \emph{arXiv:2610.22298}, October 2026.
+\bibitem{Liu2026MDT}
+Y.~Liu et al., Evaluation of agentic clinical decision systems and multidisciplinary LLM councils, 2026.
+\end{thebibliography}
+
+\end{document}

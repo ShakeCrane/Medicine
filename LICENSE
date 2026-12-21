@@ -1,0 +1,35 @@
+# Multi-License Notice
+
+Copyright (c) 2026 Shaoxun Fang and contributors.
+
+This repository contains mathematical manuscripts, formal Lean 4 proofs,
+verification scripts, and research notes, and is licensed under a dual-license
+structure with an explicit carve-out for third-party and community-derived
+materials:
+
+1. **Code, Lean 4 Proofs, and Verification Scripts — Apache License 2.0**
+   (`SPDX-License-Identifier: Apache-2.0`)
+   Unless otherwise specified in a file header or local license, all source
+   code, Lean 4 formalizations (`lean/`), Python verification scripts
+   (`preprints/*/support/*.py`), and repository tooling (`tools/`) are licensed
+   under the Apache License, Version 2.0. This matches the license of Lean 4
+   and Mathlib4. See `LICENSE-APACHE` for the full license text.
+
+2. **Original Manuscripts, LaTeX Sources, PDFs, and Documentation — CC BY 4.0**
+   (`SPDX-License-Identifier: CC-BY-4.0`)
+   Unless otherwise specified, all original mathematical manuscripts, LaTeX
+   sources, compiled PDFs, submission metadata, and documentation
+   (`preprints/`, `submission/`, `docs/`, `README.md`, `AGENTS.md`) are
+   licensed under the Creative Commons Attribution 4.0 International License
+   (CC BY 4.0). See `LICENSE-CC-BY-4.0` and
+   https://creativecommons.org/licenses/by/4.0/legalcode for details.
+
+3. **Third-Party and Community-Derived Content**
+   Portions of this repository or its branches (including, without limitation,
+   community-sourced work on branches such as `goldbach-proof-society`, as well
+   as third-party problem statements, datasets, or adaptations) may be derived
+   from or jointly copyrighted by external communities or upstream authors.
+   Such materials remain subject to their respective original copyrights and
+   upstream licenses. Where a subdirectory, branch, or file header specifies
+   its own `LICENSE` or `NOTICE`, that local notice takes precedence over this
+   root `LICENSE` for those files.
