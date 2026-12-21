@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use manuscripts or audit datasets from this repository, please cite them as below."
+title: "Medicine: Biomedical Literature Verification and Multi-Agent Audit Research Collection"
+authors:
+  - family-names: "Fang"
+    given-names: "Shaoxun"
+  - name: "AI Assistant"
+date-released: 2026-12-21
+url: "https://github.com/ShakeCrane/Medicine"
+license: Apache-2.0
